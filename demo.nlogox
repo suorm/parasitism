@@ -28,7 +28,7 @@
 reset-ticks</button>
     <slider x="340" step="1" y="1060" max="1000" display="init-var-egg-incubation-time" height="33" min="1" direction="Horizontal" default="20.0" variable="init-var-egg-incubation-time" width="230" sizeVersion="0"></slider>
     <slider x="1330" step="0.01" y="1030" max="100" display="init-parasite-percentage" height="33" min="0" direction="Horizontal" default="0.01" variable="init-parasite-percentage" width="230" sizeVersion="0"></slider>
-    <slider x="1000" step="1" y="1135" max="1000" display="init-var-host-reproduction-cycle" height="33" min="1" direction="Horizontal" default="75.0" variable="init-var-host-reproduction-cycle" width="230" sizeVersion="0"></slider>
+    <slider x="1000" step="1" y="1135" max="1000" display="init-var-host-reproduction-cycle" height="33" min="2" direction="Horizontal" default="75.0" variable="init-var-host-reproduction-cycle" width="230" sizeVersion="0"></slider>
     <slider x="10" step="1" y="1095" max="1000" display="init-var-nest-occupation-time" height="33" min="1" direction="Horizontal" default="100.0" variable="init-var-nest-occupation-time" width="230" sizeVersion="0"></slider>
     <slider x="10" step="1" y="1130" max="1000" display="init-var-nest-deterioration-time" height="33" min="1" direction="Horizontal" default="1.0" variable="init-var-nest-deterioration-time" width="230" sizeVersion="0"></slider>
     <note x="225" y="465" height="20" backgroundDark="0" fontSize="11" width="97" markdown="false" textColorLight="-16777216" backgroundLight="0">ENVIRONMENT</note>
@@ -41,7 +41,7 @@ reset-ticks</button>
     <slider x="1000" step="1" y="1100" max="5000" display="init-var-host-death-time" height="33" min="1" direction="Horizontal" default="1.0" variable="init-var-host-death-time" width="230" sizeVersion="0"></slider>
     <slider x="1000" step="1" y="1170" max="100" display="init-var-host-step-size" height="33" min="0" direction="Horizontal" default="1.0" variable="init-var-host-step-size" width="230" sizeVersion="0"></slider>
     <slider x="1000" step="1" y="1205" max="360" display="init-var-host-steering-amount" height="33" min="0" direction="Horizontal" default="45.0" variable="init-var-host-steering-amount" width="230" sizeVersion="0"></slider>
-    <slider x="1000" step="1" y="1240" max="1000" display="init-var-host-tolerance" height="33" min="1" direction="Horizontal" default="10.0" variable="init-var-host-tolerance" width="230" sizeVersion="0"></slider>
+    <slider x="1000" step="1" y="1240" max="1000" display="init-var-host-tolerance" height="33" min="0" direction="Horizontal" default="10.0" variable="init-var-host-tolerance" width="230" sizeVersion="0"></slider>
     <plot x="1000" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="tolerance (hamming distance)" y="385" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean tolerance of hosts over time" width="325" sizeVersion="0">
       <setup></setup>
       <update></update>

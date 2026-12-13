@@ -103,6 +103,11 @@ to host-act-mature
 	[
 		set host-timer (host-timer + 1)
 		set host-state "maturity"
+		;Older worlds can contain a reproduction cycle below the new minimum.
+		if (host-reproduction-cycle < 2)
+		[
+			set host-reproduction-cycle 2
+		]
 		ifelse ((host-timer mod host-reproduction-cycle = 0) and (host-parent? = false))
 		[
 			host-abandon-old-nest
@@ -151,11 +156,11 @@ to host-act-destroyed
 		;death walk
 		if (host-step-size > 0)
 		[
-			set host-step-size (host-step-size - 1)
+			set host-step-size max (list 0 (host-step-size - 1))
 		]
 		if (host-steering-amount > 0)
 		[
-			set host-steering-amount (host-steering-amount - 1)
+			set host-steering-amount max (list 0 (host-steering-amount - 1))
 		]
 		host-random-walk
 	]
@@ -301,55 +306,19 @@ to host-egg-mutate
 		set host-egg-type reduce sentence (map [bit -> ifelse-value (random-float 1.0 < var-mutation-chance) [1 - bit] [bit]] host-egg-type)
 	]
 	;mutate egg incubation time
-	if (rw-host-egg-incubation-time-switch)
+	if (rw-host-egg-incubation-time-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (host-egg-incubation-time > 0)
-			[
-				set host-egg-incubation-time (host-egg-incubation-time + (one-of [1 -1]))
-			]
-			[
-				set host-egg-incubation-time 1
-			]
-		]
-		[
-			;do nothing
-		]
+		set host-egg-incubation-time max (list 1 (host-egg-incubation-time + one-of [1 -1]))
 	]
 	;mutate host maturity time
-	if (rw-host-maturity-time-switch)
+	if (rw-host-maturity-time-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (host-maturity-time > 0)
-			[
-				set host-maturity-time (host-maturity-time + (one-of [1 -1]))
-			]
-			[
-				set host-maturity-time 1
-			]
-		]
-		[
-			;do nothing
-		]
+		set host-maturity-time max (list 1 (host-maturity-time + one-of [1 -1]))
 	]
 	;mutate host reproduction cycle
-	if (rw-host-reproduction-cycle-switch)
+	if (rw-host-reproduction-cycle-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (host-reproduction-cycle >= 2)
-			[
-				set host-reproduction-cycle (host-reproduction-cycle + one-of [1 -1])
-			]
-			[
-				set host-reproduction-cycle 2
-			]
-		]
-		[
-			;do nothing
-		]
+		set host-reproduction-cycle max (list 2 (host-reproduction-cycle + one-of [1 -1]))
 	]
 end
 
@@ -361,24 +330,10 @@ to host-nest-type-belief-mutate
 end
 
 to rw-host-tolerance
-	ifelse (random-float 1.0 < var-mutation-chance)
+	if (random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (host-tolerance > 0 and host-tolerance <= length host-egg-type)
-		[
-			set host-tolerance (host-tolerance + (one-of [1 -1]))
-		]
-		[
-			ifelse (host-tolerance <= 0)
-			[
-				set host-tolerance 1
-			]
-			[
-				set host-tolerance (length host-egg-type)
-			]
-		]
-	]
-	[
-		;do nothing
+		let candidate host-tolerance + one-of [1 -1]
+		set host-tolerance min (list (length host-egg-type) (max (list 0 candidate)))
 	]
 end
 
@@ -397,6 +352,7 @@ to-report host-hamming [item1 item2]
 end
 
 to-report host-diversity
+	if (count hosts < 2) [ report 0 ]
 	let host-distances []
 	ask hosts
 	[

@@ -26,17 +26,17 @@ end
 
 to setup-eggs
 	set var-num-egg-features init-var-num-egg-features
-	set var-egg-incubation-time init-var-egg-incubation-time
+	set var-egg-incubation-time max (list 1 init-var-egg-incubation-time)
 end
 
 to setup-hosts
 	set var-host-learning-time init-var-host-learning-time
-	set var-host-maturity-time init-var-host-maturity-time
+	set var-host-maturity-time max (list 1 init-var-host-maturity-time)
 	set var-host-death-time init-var-host-death-time
-	set var-host-reproduction-cycle init-var-host-reproduction-cycle
-	set var-host-step-size init-var-host-step-size
-	set var-host-steering-amount init-var-host-steering-amount
-	set var-host-tolerance init-var-host-tolerance
+	set var-host-reproduction-cycle max (list 2 init-var-host-reproduction-cycle)
+	set var-host-step-size max (list 0 init-var-host-step-size)
+	set var-host-steering-amount max (list 0 init-var-host-steering-amount)
+	set var-host-tolerance min (list var-num-egg-features (max (list 0 init-var-host-tolerance)))
 end
 
 to setup-parasites
@@ -44,15 +44,15 @@ to setup-parasites
 	set var-parasite-percentage init-parasite-percentage
 	;parasites have the same attributes as hosts
 	set var-parasite-learning-time init-var-host-learning-time
-	set var-parasite-maturity-time init-var-host-maturity-time
+	set var-parasite-maturity-time var-host-maturity-time
 	set var-parasite-death-time init-var-host-death-time
-	set var-parasite-reproduction-cycle init-var-host-reproduction-cycle
-	set var-parasite-step-size init-var-host-step-size
-	set var-parasite-steering-amount init-var-host-steering-amount
-	set var-parasite-tolerance init-var-host-tolerance
+	set var-parasite-reproduction-cycle var-host-reproduction-cycle
+	set var-parasite-step-size var-host-step-size
+	set var-parasite-steering-amount var-host-steering-amount
+	set var-parasite-tolerance min (list var-num-nest-features (max (list 0 init-var-host-tolerance)))
 	;parasites have these extra attributes for searching a nest to parasitize
-	set var-parasite-vision-radius init-var-parasite-vision-radius
-	set var-parasite-vision-angle init-var-parasite-vision-angle
+	set var-parasite-vision-radius min (list world-width (max (list 1 init-var-parasite-vision-radius)))
+	set var-parasite-vision-angle min (list 360 (max (list 1 init-var-parasite-vision-angle)))
 end
 
 to initialize-simulation

@@ -100,6 +100,7 @@ to-report nest-hamming [item1 item2]
 end
 
 to-report nest-diversity
+	if (count nests < 2) [ report 0 ]
 	let nest-distances []
 	ask nests
 	[

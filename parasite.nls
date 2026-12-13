@@ -105,6 +105,11 @@ to parasite-act-mature
 	[
 		set parasite-timer (parasite-timer + 1)
 		set parasite-state "maturity"
+		;Avoid a zero divisor when resuming older worlds.
+		if (parasite-reproduction-cycle < 2)
+		[
+			set parasite-reproduction-cycle 2
+		]
 		ifelse (parasite-timer mod parasite-reproduction-cycle = 0)
 		[
 			;parasitize
@@ -136,11 +141,11 @@ to parasite-act-destroyed
 		;death walk
 		if (parasite-step-size > 0)
 		[
-			set parasite-step-size (parasite-step-size - 1)
+			set parasite-step-size max (list 0 (parasite-step-size - 1))
 		]
 		if (parasite-steering-amount > 0)
 		[
-			set parasite-steering-amount (parasite-steering-amount - 1)
+			set parasite-steering-amount max (list 0 (parasite-steering-amount - 1))
 		]
 		parasite-random-walk
 	]
@@ -153,6 +158,14 @@ to parasite-random-walk
 	rt floor random (parasite-steering-amount / 2)
 	lt floor random (parasite-steering-amount / 2)
 	fd parasite-step-size
+	if (parasite-vision-radius < 1 or parasite-vision-radius > world-width)
+	[
+		set parasite-vision-radius min (list world-width (max (list 1 parasite-vision-radius)))
+	]
+	if (parasite-vision-angle < 1 or parasite-vision-angle > 360)
+	[
+		set parasite-vision-angle min (list 360 (max (list 1 parasite-vision-angle)))
+	]
 	;set parasite-nests-ranking min-one-of nests [ distance myself ] with [ nest-current-number-of-eggs > 0 ]
 	let nests-within-sight nests in-cone parasite-vision-radius parasite-vision-angle
 	ask nests-within-sight
@@ -255,154 +268,50 @@ to parasite-egg-mutate
 		set parasite-egg-type reduce sentence (map [bit -> ifelse-value (random-float 1.0 < var-mutation-chance) [1 - bit] [bit]] parasite-egg-type)
 	]
 	;mutate egg incubation time
-	if (rw-parasite-egg-incubation-time-switch)
+	if (rw-parasite-egg-incubation-time-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (parasite-egg-incubation-time > 0)
-			[
-				set parasite-egg-incubation-time (parasite-egg-incubation-time + (one-of [1 -1]))
-			]
-			[
-				set parasite-egg-incubation-time 1
-			]
-		]
-		[
-			;do nothing
-		]
+		set parasite-egg-incubation-time max (list 1 (parasite-egg-incubation-time + one-of [1 -1]))
 	]
 	;mutate parasite maturity time
-	if (rw-parasite-maturity-time-switch)
+	if (rw-parasite-maturity-time-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (parasite-maturity-time > 0)
-			[
-				set parasite-maturity-time (parasite-maturity-time + (one-of [1 -1]))
-			]
-			[
-				set parasite-maturity-time 1
-			]
-		]
-		[
-			;do nothing
-		]
+		set parasite-maturity-time max (list 1 (parasite-maturity-time + one-of [1 -1]))
 	]
 	;mutate parasite reproduction cycle
-	if (rw-parasite-reproduction-cycle-switch)
+	if (rw-parasite-reproduction-cycle-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (parasite-reproduction-cycle > 0)
-			[
-				set parasite-reproduction-cycle (parasite-reproduction-cycle + (one-of [1 -1]))
-			]
-			[
-				set parasite-reproduction-cycle 1
-			]
-		]
-		[
-			;do nothing
-		]
+		set parasite-reproduction-cycle max (list 2 (parasite-reproduction-cycle + one-of [1 -1]))
 	]
 	;mutate parasite step size
-	if (rw-parasite-step-size-switch)
+	if (rw-parasite-step-size-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
+		ifelse (parasite-step-size > 0)
 		[
-			ifelse (parasite-step-size > 0)
-			[
-				set parasite-step-size (parasite-step-size + (one-of [1 -1]))
-			]
-			[
-				set parasite-step-size 1
-			]
+			set parasite-step-size max (list 0 (parasite-step-size + one-of [1 -1]))
 		]
 		[
-			;do nothing
+			set parasite-step-size 1
 		]
 	]
 	;mutate parasite vision radius
-	if (rw-parasite-vision-radius-switch)
+	if (rw-parasite-vision-radius-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (parasite-vision-radius > 0 and parasite-vision-radius <= world-width)
-			[
-				set parasite-vision-radius (parasite-vision-radius + (one-of [1 -1]))
-			]
-			[
-				ifelse (parasite-vision-radius <= 0)
-				[
-					set parasite-vision-radius 1
-				]
-				[
-					;do nothing
-				]
-				ifelse (parasite-vision-radius >= world-width)
-				[
-					set parasite-vision-radius (world-width - 1)
-				]
-				[
-					;do nothing
-				]
-			]
-		]
-		[
-			;do nothing
-		]
+		let candidate parasite-vision-radius + one-of [1 -1]
+		set parasite-vision-radius min (list world-width (max (list 1 candidate)))
 	]
 	;mutate parasite vision angle
-	if (rw-parasite-vision-angle-switch)
+	if (rw-parasite-vision-angle-switch and random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (random-float 1.0 < var-mutation-chance)
-		[
-			ifelse (parasite-vision-angle > 0 and parasite-vision-angle <= 360)
-			[
-				set parasite-vision-angle (parasite-vision-angle + (one-of [1 -1]))
-			]
-			[
-				ifelse (parasite-vision-angle <= 0)
-				[
-					set parasite-vision-angle 1
-				]
-				[
-					;do nothing
-				]
-				ifelse (parasite-vision-angle >= 360)
-				[
-					set parasite-vision-angle 359
-				]
-				[
-					;do nothing
-				]
-			]
-		]
-		[
-			;do nothing
-		]
+		let candidate parasite-vision-angle + one-of [1 -1]
+		set parasite-vision-angle min (list 360 (max (list 1 candidate)))
 	]
 end
 
 to rw-parasite-tolerance
-	ifelse (random-float 1.0 < var-mutation-chance)
+	if (random-float 1.0 < var-mutation-chance)
 	[
-		ifelse (parasite-tolerance > 0 and parasite-tolerance <= length parasite-my-nest-type-belief)
-		[
-			set parasite-tolerance (parasite-tolerance + (one-of [1 -1]))
-		]
-		[
-			ifelse (parasite-tolerance <= 0)
-			[
-				set parasite-tolerance 1
-			]
-			[
-				set parasite-tolerance (length parasite-my-nest-type-belief)
-			]
-		]
-	]
-	[
-		;do nothing
+		let candidate parasite-tolerance + one-of [1 -1]
+		set parasite-tolerance min (list (length parasite-my-nest-type-belief) (max (list 0 candidate)))
 	]
 end
 
@@ -421,6 +330,7 @@ to-report parasite-hamming [item1 item2]
 end
 
 to-report parasite-diversity
+	if (count parasites < 2) [ report 0 ]
 	let parasite-distances []
 	ask parasites
 	[
