@@ -22,6 +22,7 @@ eggs-own
 ]
 
 to egg-operate
+	if (not any? nest-egg-link-neighbors) [ die ]
 	;egg-layout
 	ifelse (egg-state = "creation")
 	[

@@ -8,7 +8,6 @@ nests-own
 [
 	nest-timer ;int
 	nest-state ;creation, occupation, deterioration, destruction
-	nest-current-number-of-eggs
 
 	;set by hosts
 	nest-type ;bitstring
@@ -42,7 +41,6 @@ to nest-operate
 			]
 		]
 	]
-	set nest-current-number-of-eggs count nest-egg-link-neighbors
 end
 
 to nest-act-created
@@ -93,6 +91,10 @@ to nest-act-destroyed
 		die
 	]
 	die
+end
+
+to-report nest-viable-eggs
+	report nest-egg-link-neighbors with [ egg-state = "creation" or egg-state = "incubation" ]
 end
 
 to-report nest-hamming [item1 item2]

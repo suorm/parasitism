@@ -24,6 +24,7 @@ parasitic-eggs-own
 ]
 
 to parasitic-egg-operate
+	if (not any? nest-egg-link-neighbors) [ die ]
 	;parasitic-egg-layout
 	ifelse (egg-state = "creation")
 	[

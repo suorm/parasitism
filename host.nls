@@ -25,7 +25,6 @@ hosts-own
 	host-tolerance
 
 	;nest beliefs
-	host-my-nest-belief ;which nest is the host's
 	host-my-nest-type-belief ;what is the type of the host's nest
 	host-my-nest-occupation-time-belief
 	host-my-nest-deterioration-time-belief
@@ -68,6 +67,7 @@ to host-operate
 end
 
 to host-act-created
+	if (not any? nest-host-link-neighbors) [ die ]
 	;visuals
 	set color yellow
 	set shape "bird"
@@ -77,13 +77,13 @@ to host-act-created
 end
 
 to host-act-learning
-	;visuals
-	;logic
+	let natal-nests nest-host-link-neighbors
+	if (not any? natal-nests) [ die ]
 	ifelse (host-timer < host-learning-time)
 	[
 		set host-timer (host-timer + 1)
 		set host-state "learning"
-		ask nest-host-link-neighbors
+		ask natal-nests
 		[
 			set nest-timer 0
 		]
@@ -112,7 +112,6 @@ to host-act-mature
 		[
 			host-abandon-old-nest
 			host-create-nest
-			host-mark-nest
 			host-lay-egg
 			host-learn-egg-type
 			set host-parent? true
@@ -120,7 +119,7 @@ to host-act-mature
 		[
 			ifelse (host-parent? = true)
 			[
-				ifelse ([ nest-current-number-of-eggs ] of nest reduce sentence host-my-nest-belief > 0)
+				ifelse any? nest-host-link-neighbors with [ any? nest-viable-eggs ]
 				[
 					host-destroy-parasite
 					set color pink
@@ -204,10 +203,6 @@ to host-create-nest
 	]
 end
 
-to host-mark-nest
-	set host-my-nest-belief [ who ] of nest-host-link-neighbors
-end
-
 to host-lay-egg
 	;mutate
 	host-egg-mutate
@@ -228,6 +223,7 @@ to host-lay-egg
 		hatch-eggs 1
 		[
 			set egg-state "creation"
+			set egg-timer 0
 			set shape "egg"
 			set color white
 			set egg-type my-egg-type
@@ -252,23 +248,24 @@ to host-lay-egg
 end
 
 to host-learn-nest-type
-	let my-nest-type-belief reduce sentence ([ nest-type ] of nest-host-link-neighbors)
-	let my-nest-occupation-time-belief first ([ nest-occupation-time ] of nest-host-link-neighbors)
-	let my-nest-deterioration-time-belief first ([ nest-deterioration-time ] of nest-host-link-neighbors)
-	set host-my-nest-type-belief my-nest-type-belief
-	set host-my-nest-occupation-time-belief my-nest-occupation-time-belief
-	set host-my-nest-deterioration-time-belief my-nest-deterioration-time-belief
+	let natal-nest first sort nest-host-link-neighbors
+	set host-my-nest-type-belief [ nest-type ] of natal-nest
+	set host-my-nest-occupation-time-belief [ nest-occupation-time ] of natal-nest
+	set host-my-nest-deterioration-time-belief [ nest-deterioration-time ] of natal-nest
 end
 
 to host-learn-egg-type
 	ask nest-host-link-neighbors
 	[
-		let my-egg-type-belief reduce sentence ([ egg-type ] of nest-egg-link-neighbors)
-		let my-egg-incubation-time-belief first ([ egg-incubation-time ] of nest-egg-link-neighbors)
-		ask myself
+		let viable-eggs sort nest-viable-eggs
+		if (not empty? viable-eggs)
 		[
-			set host-my-egg-type-belief my-egg-type-belief
-			set host-my-egg-incubation-time-belief my-egg-incubation-time-belief
+			let laid-egg first viable-eggs
+			ask myself
+			[
+				set host-my-egg-type-belief [ egg-type ] of laid-egg
+				set host-my-egg-incubation-time-belief [ egg-incubation-time ] of laid-egg
+			]
 		]
 	]
 end
@@ -278,22 +275,15 @@ to host-destroy-parasite
 	let my-egg-type-belief host-my-egg-type-belief
 	ask nest-host-link-neighbors
 	[
-		if (not empty? ([ egg-type ] of nest-egg-link-neighbors))
+		ask nest-viable-eggs
 		[
-			let apparent-egg-type reduce sentence ([ egg-type ] of nest-egg-link-neighbors)
-			ifelse ((host-compare-similar apparent-egg-type my-egg-type-belief my-tolerance) = false)
+			ifelse (host-compare-similar egg-type my-egg-type-belief my-tolerance)
 			[
-				ask nest-egg-link-neighbors
-				[
-					set color red
-					set egg-state "destruction"
-				]
+				set color blue
 			]
 			[
-				ask nest-egg-link-neighbors
-				[
-					set color blue
-				]
+				set color red
+				set egg-state "destruction"
 			]
 		]
 	]

@@ -70,6 +70,7 @@ to parasite-operate
 end
 
 to parasite-act-created
+	if (not any? nest-parasite-link-neighbors) [ die ]
 	;visuals
 	set color red
 	set shape "bird"
@@ -79,13 +80,13 @@ to parasite-act-created
 end
 
 to parasite-act-learning
-	;visuals
-	;logic
+	let natal-nests nest-parasite-link-neighbors
+	if (not any? natal-nests) [ die ]
 	ifelse (parasite-timer < parasite-learning-time)
 	[
 		set parasite-timer (parasite-timer + 1)
 		set parasite-state "learning"
-		ask nest-parasite-link-neighbors
+		ask natal-nests
 		[
 			set nest-timer 0
 		]
@@ -166,7 +167,6 @@ to parasite-random-walk
 	[
 		set parasite-vision-angle min (list 360 (max (list 1 parasite-vision-angle)))
 	]
-	;set parasite-nests-ranking min-one-of nests [ distance myself ] with [ nest-current-number-of-eggs > 0 ]
 	let nests-within-sight nests in-cone parasite-vision-radius parasite-vision-angle
 	ask nests-within-sight
 	[
@@ -194,71 +194,41 @@ to parasite-lay-egg
 	let my-egg-parasite-vision-angle parasite-vision-angle
 	;target nests
 	let my-nest-type-belief parasite-my-nest-type-belief
-	let target-nests nest-parasite-link-neighbors with [ (parasite-compare-similar nest-type my-nest-type-belief my-egg-parasite-tolerance) = true ]
-	if any? target-nests with [ nest-current-number-of-eggs > 0 ]
+	let target-nests nest-parasite-link-neighbors with
 	[
-		;ask n-of random (count target-nests) target-nests
-		carefully
+		any? nest-viable-eggs and
+			parasite-compare-similar nest-type my-nest-type-belief my-egg-parasite-tolerance
+	]
+	let number-of-targets min (list 2 (count target-nests))
+	ask n-of number-of-targets target-nests
+	[
+		ask nest-viable-eggs
 		[
-			ask n-of 2 target-nests with [ nest-current-number-of-eggs > 0 ]
-			[
-				;lay the parasitic egg
-				ask nest-egg-link-neighbors
-				[
-					set breed parasitic-eggs
-					;this resets the variables
-					set shape "egg"
-					set color green
-					set egg-state "creation"
-					set egg-type my-egg-type
-					set egg-incubation-time my-egg-incubation-time
-					set egg-parasite-learning-time my-egg-parasite-learning-time
-					set egg-parasite-maturity-time my-egg-parasite-maturity-time
-					set egg-parasite-death-time my-egg-parasite-death-time
-					set egg-parasite-reproduction-cycle my-egg-parasite-reproduction-cycle
-					set egg-parasite-step-size my-egg-parasite-step-size
-					set egg-parasite-steering-amount my-egg-parasite-steering-amount
-					set egg-parasite-tolerance my-egg-parasite-tolerance
-					set egg-parasite-vision-radius my-egg-parasite-vision-radius
-					set egg-parasite-vision-angle my-egg-parasite-vision-angle
-				]
-			]
-		]
-		[
-			ask n-of 1 target-nests with [ nest-current-number-of-eggs > 0 ]
-			[
-				;lay the parasitic egg
-				ask nest-egg-link-neighbors
-				[
-					set breed parasitic-eggs
-					;this resets the variables
-					set shape "egg"
-					set color green
-					set egg-state "creation"
-					set egg-type my-egg-type
-					set egg-incubation-time my-egg-incubation-time
-					set egg-parasite-learning-time my-egg-parasite-learning-time
-					set egg-parasite-maturity-time my-egg-parasite-maturity-time
-					set egg-parasite-death-time my-egg-parasite-death-time
-					set egg-parasite-reproduction-cycle my-egg-parasite-reproduction-cycle
-					set egg-parasite-step-size my-egg-parasite-step-size
-					set egg-parasite-steering-amount my-egg-parasite-steering-amount
-					set egg-parasite-tolerance my-egg-parasite-tolerance
-					set egg-parasite-vision-radius my-egg-parasite-vision-radius
-					set egg-parasite-vision-angle my-egg-parasite-vision-angle
-				]
-			]
+			set breed parasitic-eggs
+			set shape "egg"
+			set color green
+			set egg-state "creation"
+			set egg-timer 0
+			set egg-type my-egg-type
+			set egg-incubation-time my-egg-incubation-time
+			set egg-parasite-learning-time my-egg-parasite-learning-time
+			set egg-parasite-maturity-time my-egg-parasite-maturity-time
+			set egg-parasite-death-time my-egg-parasite-death-time
+			set egg-parasite-reproduction-cycle my-egg-parasite-reproduction-cycle
+			set egg-parasite-step-size my-egg-parasite-step-size
+			set egg-parasite-steering-amount my-egg-parasite-steering-amount
+			set egg-parasite-tolerance my-egg-parasite-tolerance
+			set egg-parasite-vision-radius my-egg-parasite-vision-radius
+			set egg-parasite-vision-angle my-egg-parasite-vision-angle
 		]
 	]
 end
 
 to parasite-learn-nest-type
-	let my-nest-type-belief reduce sentence ([ nest-type ] of nest-parasite-link-neighbors)
-	let my-nest-occupation-time-belief first ([ nest-occupation-time ] of nest-parasite-link-neighbors)
-	let my-nest-deterioration-time-belief first ([ nest-deterioration-time ] of nest-parasite-link-neighbors)
-	set parasite-my-nest-type-belief my-nest-type-belief
-	set parasite-my-nest-occupation-time-belief my-nest-occupation-time-belief
-	set parasite-my-nest-deterioration-time-belief my-nest-deterioration-time-belief
+	let natal-nest first sort nest-parasite-link-neighbors
+	set parasite-my-nest-type-belief [ nest-type ] of natal-nest
+	set parasite-my-nest-occupation-time-belief [ nest-occupation-time ] of natal-nest
+	set parasite-my-nest-deterioration-time-belief [ nest-deterioration-time ] of natal-nest
 end
 
 to parasite-egg-mutate

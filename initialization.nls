@@ -83,7 +83,6 @@ to initialize-simulation
 	let my-egg-host-tolerance var-host-tolerance
 	ask nests
 	[
-		;all nests start simultaneously and all eggs begin at their creation phase
 		hatch-eggs 1
 		[
 			set shape "egg"
@@ -91,6 +90,7 @@ to initialize-simulation
 			ifelse (genesis-mode-switch)
 			[
 				set egg-state "creation"
+				set egg-timer 0
 			]
 			[
 				set egg-timer floor (abs (random-normal (my-egg-incubation-time / 2) (my-egg-incubation-time / 4)))
@@ -124,18 +124,18 @@ to initialize-simulation
 	ask n-of (int ((var-parasite-percentage / 100) * count eggs)) eggs
 	[
 		set breed parasitic-eggs
-		;this resets the egg attributes so we must restore them
 		set shape "egg"
 		set color green
 		ifelse (genesis-mode-switch)
 		[
 			set egg-state "creation"
+			set egg-timer 0
 			set egg-parasite-reproduction-cycle (my-egg-parasite-reproduction-cycle + 1)
 		]
 		[
 			set egg-state "incubation"
 			set egg-timer (random my-egg-incubation-time)
-			set egg-parasite-reproduction-cycle my-egg-host-reproduction-cycle
+			set egg-parasite-reproduction-cycle my-egg-parasite-reproduction-cycle
 		]
 		set egg-type my-egg-type
 		set egg-incubation-time my-egg-incubation-time
