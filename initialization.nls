@@ -1,6 +1,6 @@
 to setup
+	validate-initial-parameters
 	clear-all
-	reset-ticks
 	;setup classes
 	setup-environment
 	setup-nests
@@ -9,6 +9,46 @@ to setup
 	setup-parasites
 	;create initial objects
 	initialize-simulation
+	reset-ticks
+end
+
+to validate-initial-parameters
+	if (init-var-num-nests < 0 or init-var-num-nests > count patches or init-var-num-nests != floor init-var-num-nests)
+	[
+		error (word "init-var-num-nests must be a whole number between 0 and " count patches " (one initial nest per patch).")
+	]
+	if (init-var-num-nest-features < 2 or init-var-num-nest-features != floor init-var-num-nest-features or
+		init-var-num-egg-features < 2 or init-var-num-egg-features != floor init-var-num-egg-features)
+	[
+		error "Nest and egg feature counts must each be a whole number of at least 2."
+	]
+	if (init-parasite-percentage < 0 or init-parasite-percentage > 100)
+	[
+		error "init-parasite-percentage must be between 0 and 100."
+	]
+	if (init-var-mutation-chance < 0 or init-var-mutation-chance > 1)
+	[
+		error "init-var-mutation-chance must be between 0 and 1."
+	]
+	if (init-var-seed < -2147483648 or init-var-seed > 2147483647 or init-var-seed != floor init-var-seed)
+	[
+		error "init-var-seed must be a signed 32-bit integer."
+	]
+	let tick-settings (list
+		(list "init-var-nest-occupation-time" init-var-nest-occupation-time)
+		(list "init-var-nest-deterioration-time" init-var-nest-deterioration-time)
+		(list "init-var-egg-incubation-time" init-var-egg-incubation-time)
+		(list "init-var-host-learning-time" init-var-host-learning-time)
+		(list "init-var-host-maturity-time" init-var-host-maturity-time)
+		(list "init-var-host-death-time" init-var-host-death-time)
+		(list "init-var-host-reproduction-cycle" init-var-host-reproduction-cycle))
+	foreach tick-settings [ setting ->
+		let [setting-name duration] setting
+		if (duration < 0 or duration != floor duration)
+		[
+			error (word setting-name " must be a nonnegative whole number of ticks.")
+		]
+	]
 end
 
 to setup-environment
@@ -59,7 +99,7 @@ to initialize-simulation
 	;make nests
 	let my-nest-occupation-time var-nest-occupation-time
 	let my-nest-deterioration-time var-nest-deterioration-time
-	ask n-of var-num-nests patches ;assume patches > var-num-nests
+	ask n-of var-num-nests patches
 	[
 		sprout-nests 1
 		[

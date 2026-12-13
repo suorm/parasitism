@@ -48,7 +48,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? hosts)
-[ plot mean [ host-tolerance ] of hosts ]</update>
+[ plotxy ticks mean [ host-tolerance ] of hosts ]</update>
       </pen>
     </plot>
     <plot x="1000" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="reproduction cycle (# of ticks)" y="260" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean reproduction cycle of hosts over time" width="325" sizeVersion="0">
@@ -57,7 +57,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? hosts)
-[ plot mean [ host-reproduction-cycle ] of hosts ]</update>
+[ plotxy ticks mean [ host-reproduction-cycle ] of hosts ]</update>
       </pen>
     </plot>
     <plot x="1000" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="hosts" y="10" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="# of hosts" width="325" sizeVersion="0">
@@ -65,7 +65,7 @@ reset-ticks</button>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
-        <update>plot count hosts</update>
+        <update>plotxy ticks count hosts</update>
       </pen>
     </plot>
     <plot x="340" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="eggs" y="10" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="# of eggs" width="325" sizeVersion="0">
@@ -73,7 +73,7 @@ reset-ticks</button>
       <update></update>
       <pen interval="1.0" mode="0" display="all" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
-        <update>plot count eggs</update>
+        <update>plotxy ticks count eggs</update>
       </pen>
     </plot>
     <plot x="10" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="nests" y="10" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="# of nests" width="325" sizeVersion="0">
@@ -81,7 +81,7 @@ reset-ticks</button>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
-        <update>plot count nests</update>
+        <update>plotxy ticks count nests</update>
       </pen>
     </plot>
     <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="parasites" y="10" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="# of parasites" width="325" sizeVersion="0">
@@ -89,7 +89,7 @@ reset-ticks</button>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
-        <update>plot count parasites</update>
+        <update>plotxy ticks count parasites</update>
       </pen>
     </plot>
     <switch x="1235" y="1135" height="33" on="true" variable="rw-host-reproduction-cycle-switch" display="rw-host-reproduction-cycle-switch" width="90" sizeVersion="0"></switch>
@@ -101,7 +101,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? hosts)
-[ plot mean [ host-maturity-time ] of hosts ]</update>
+[ plotxy ticks mean [ host-maturity-time ] of hosts ]</update>
       </pen>
     </plot>
     <slider x="1330" step="1" y="1275" max="100" display="init-var-parasite-vision-radius" height="33" min="1" direction="Horizontal" default="1.0" variable="init-var-parasite-vision-radius" width="230" sizeVersion="0"></slider>
@@ -112,7 +112,7 @@ reset-ticks</button>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
-        <update>plot count parasitic-eggs</update>
+        <update>plotxy ticks count parasitic-eggs</update>
       </pen>
     </plot>
     <switch x="575" y="1060" height="33" on="true" variable="rw-host-egg-incubation-time-switch" display="rw-host-egg-incubation-time-switch" width="90" sizeVersion="0"></switch>
@@ -122,7 +122,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-maturity-time ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-maturity-time ] of parasites ]</update>
       </pen>
     </plot>
     <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="reproduction cycle (# of ticks)" y="260" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean reproduction cycle of parasites over time" width="325" sizeVersion="0">
@@ -131,7 +131,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-reproduction-cycle ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-reproduction-cycle ] of parasites ]</update>
       </pen>
     </plot>
     <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="tolerance (hamming distance)" y="385" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean tolerance of parasites over time" width="325" sizeVersion="0">
@@ -140,7 +140,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-tolerance ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-tolerance ] of parasites ]</update>
       </pen>
     </plot>
     <plot x="340" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="incubation time (# of ticks)" y="135" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean egg incubation time" width="325" sizeVersion="0">
@@ -149,7 +149,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? eggs)
-[ plot mean [ egg-incubation-time ] of eggs ]</update>
+[ plotxy ticks mean [ egg-incubation-time ] of eggs ]</update>
       </pen>
     </plot>
     <plot x="670" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="incubation time (# of ticks)" y="135" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean parasitic egg incubation time" width="325" sizeVersion="0">
@@ -158,7 +158,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasitic-eggs)
-[ plot mean [ egg-incubation-time ] of parasitic-eggs ]</update>
+[ plotxy ticks mean [ egg-incubation-time ] of parasitic-eggs ]</update>
       </pen>
     </plot>
     <switch x="1565" y="1275" height="33" on="true" variable="rw-parasite-vision-radius-switch" display="rw-parasite-vision-radius-switch" width="90" sizeVersion="0"></switch>
@@ -178,7 +178,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-vision-radius ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-vision-radius ] of parasites ]</update>
       </pen>
     </plot>
     <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="angle (degrees)" y="760" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean vision angle of parasites over time" width="325" sizeVersion="0">
@@ -187,7 +187,7 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-vision-angle ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-vision-angle ] of parasites ]</update>
       </pen>
     </plot>
     <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" yAxis="distance (steps)" y="510" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Mean step size of parasites over time" width="324" sizeVersion="0">
@@ -196,49 +196,31 @@ reset-ticks</button>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup>auto-plot-on</setup>
         <update>if (any? parasites)
-[ plot mean [ parasite-step-size ] of parasites ]</update>
+[ plotxy ticks mean [ parasite-step-size ] of parasites ]</update>
       </pen>
     </plot>
-    <plot x="10" autoPlotX="true" yMax="0.0" autoPlotY="true" y="135" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" display="Nest diversity" width="324" sizeVersion="0">
+    <plot x="10" autoPlotX="true" yMax="0.0" autoPlotY="true" y="135" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Nest diversity" width="324" sizeVersion="0">
       <setup></setup>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup></setup>
-        <update>if (nest-diversity-switch)
-[
-    if (any? nests)
-    [
-        plot nest-diversity
-    ]
-]</update>
+        <update>if (nest-diversity-switch) [ plotxy ticks nest-diversity ]</update>
       </pen>
     </plot>
-    <plot x="1000" autoPlotX="true" yMax="0.0" autoPlotY="true" y="510" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" display="Host diversity" width="325" sizeVersion="0">
+    <plot x="1000" autoPlotX="true" yMax="0.0" autoPlotY="true" y="510" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Host diversity" width="325" sizeVersion="0">
       <setup></setup>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup></setup>
-        <update>if (host-diversity-switch)
-[
-    if (any? hosts)
-    [
-        plot host-diversity
-    ]
-]</update>
+        <update>if (host-diversity-switch) [ plotxy ticks host-diversity ]</update>
       </pen>
     </plot>
-    <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" y="885" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" display="Parasite diversity" width="325" sizeVersion="0">
+    <plot x="1330" autoPlotX="true" yMax="0.0" autoPlotY="true" y="885" xMin="0.0" height="120" legend="false" xMax="0.0" yMin="0.0" xAxis="time (ticks)" display="Parasite diversity" width="325" sizeVersion="0">
       <setup></setup>
       <update></update>
       <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
         <setup></setup>
-        <update>if (parasite-diversity-switch)
-[
-    if (any? parasites)
-    [
-        plot parasite-diversity
-    ]
-]</update>
+        <update>if (parasite-diversity-switch) [ plotxy ticks parasite-diversity ]</update>
       </pen>
     </plot>
     <switch x="10" y="1165" height="33" on="false" variable="nest-diversity-switch" display="nest-diversity-switch" width="230" sizeVersion="0"></switch>

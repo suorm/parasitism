@@ -2,7 +2,8 @@
 <experiments>
   <experiment name="phase-0-smoke" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="145">
     <setup>setup</setup>
-    <go>go</go>
+    <go>advance-one-tick</go>
+    <exitCondition>simulation-finished?</exitCondition>
     <metrics>
       <metric>ticks</metric>
       <metric>count nests</metric>
@@ -58,6 +59,98 @@
           <value value="0"/>
           <value value="1"/>
           <value value="42"/>
+        </enumeratedValueSet>
+      </subExperiment>
+    </subExperiments>
+  </experiment>
+  <experiment name="phase-1-edge-cases" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="26">
+    <setup>setup</setup>
+    <go>advance-one-tick</go>
+    <exitCondition>simulation-finished?</exitCondition>
+    <metrics>
+      <metric>ticks</metric>
+      <metric>simulation-finished?</metric>
+      <metric>count eggs</metric>
+      <metric>count parasitic-eggs</metric>
+      <metric>count hosts</metric>
+      <metric>count parasites</metric>
+      <metric>count host-egg-links</metric>
+      <metric>nest-diversity</metric>
+      <metric>host-diversity</metric>
+      <metric>parasite-diversity</metric>
+      <metric>all? hosts [host-egg-incubation-time &gt;= 1 and host-maturity-time &gt;= 1 and host-reproduction-cycle &gt;= 2 and host-tolerance &gt;= 0 and host-tolerance &lt;= var-num-egg-features]</metric>
+      <metric>all? parasites [parasite-egg-incubation-time &gt;= 1 and parasite-maturity-time &gt;= 1 and parasite-reproduction-cycle &gt;= 2 and parasite-tolerance &gt;= 0 and parasite-tolerance &lt;= var-num-nest-features and parasite-vision-radius &gt;= 1 and parasite-vision-radius &lt;= world-width and parasite-vision-angle &gt;= 1 and parasite-vision-angle &lt;= 360]</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="init-var-seed">
+        <value value="42"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-mutation-chance">
+        <value value="1"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-egg-incubation-time">
+        <value value="1"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-host-learning-time">
+        <value value="1"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-host-death-time">
+        <value value="1"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-host-reproduction-cycle">
+        <value value="2"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-parasite-vision-radius">
+        <value value="100"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-parasite-vision-angle">
+        <value value="360"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-num-nest-features">
+        <value value="3"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-num-egg-features">
+        <value value="5"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="nest-diversity-switch">
+        <value value="true"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="host-diversity-switch">
+        <value value="true"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="parasite-diversity-switch">
+        <value value="true"/>
+      </enumeratedValueSet>
+    </constants>
+    <subExperiments>
+      <subExperiment>
+        <enumeratedValueSet variable="genesis-mode-switch">
+          <value value="true"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-num-nests">
+          <value value="2"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-parasite-percentage">
+          <value value="0"/>
+          <value value="50"/>
+          <value value="100"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-host-maturity-time">
+          <value value="1"/>
+        </enumeratedValueSet>
+      </subExperiment>
+      <subExperiment>
+        <enumeratedValueSet variable="genesis-mode-switch">
+          <value value="false"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-num-nests">
+          <value value="12"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-parasite-percentage">
+          <value value="25"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-host-maturity-time">
+          <value value="12"/>
         </enumeratedValueSet>
       </subExperiment>
     </subExperiments>

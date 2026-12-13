@@ -1,19 +1,23 @@
 to go
+	if (simulation-finished?) [ stop ]
+	advance-one-tick
+end
+
+to advance-one-tick
 	go-nests
 	go-eggs
 	go-hosts
 	go-parasitic-eggs
 	go-parasites
 	tick
-	if
-	(not any? hosts and not any? eggs) or
-	(not any? parasites and not any? parasitic-eggs) or
-	(count hosts >= 20000) or
-	(count parasites >= 20000) or
-	(ticks >= 100000)
-	[
-		stop
-	]
+end
+
+to-report simulation-finished?
+	report (not any? hosts and not any? eggs) or
+		(not any? parasites and not any? parasitic-eggs) or
+		(count hosts >= 20000) or
+		(count parasites >= 20000) or
+		(ticks >= 100000)
 end
 
 to go-nests
