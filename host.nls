@@ -248,8 +248,8 @@ end
 
 to host-learn-nest-type
 	let my-nest-type-belief reduce sentence ([ nest-type ] of nest-host-link-neighbors)
-	let my-nest-occupation-time-belief first ([ nest-deterioration-time ] of nest-host-link-neighbors)
-	let my-nest-deterioration-time-belief first ([ nest-occupation-time ] of nest-host-link-neighbors)
+	let my-nest-occupation-time-belief first ([ nest-occupation-time ] of nest-host-link-neighbors)
+	let my-nest-deterioration-time-belief first ([ nest-deterioration-time ] of nest-host-link-neighbors)
 	set host-my-nest-type-belief my-nest-type-belief
 	set host-my-nest-occupation-time-belief my-nest-occupation-time-belief
 	set host-my-nest-deterioration-time-belief my-nest-deterioration-time-belief

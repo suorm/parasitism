@@ -241,8 +241,8 @@ end
 
 to parasite-learn-nest-type
 	let my-nest-type-belief reduce sentence ([ nest-type ] of nest-parasite-link-neighbors)
-	let my-nest-occupation-time-belief first ([ nest-deterioration-time ] of nest-parasite-link-neighbors)
-	let my-nest-deterioration-time-belief first ([ nest-occupation-time ] of nest-parasite-link-neighbors)
+	let my-nest-occupation-time-belief first ([ nest-occupation-time ] of nest-parasite-link-neighbors)
+	let my-nest-deterioration-time-belief first ([ nest-deterioration-time ] of nest-parasite-link-neighbors)
 	set parasite-my-nest-type-belief my-nest-type-belief
 	set parasite-my-nest-occupation-time-belief my-nest-occupation-time-belief
 	set parasite-my-nest-deterioration-time-belief my-nest-deterioration-time-belief
@@ -281,7 +281,7 @@ to parasite-egg-mutate
 				set parasite-maturity-time (parasite-maturity-time + (one-of [1 -1]))
 			]
 			[
-				set host-maturity-time 1
+				set parasite-maturity-time 1
 			]
 		]
 		[
