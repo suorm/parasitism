@@ -96,7 +96,7 @@ to nest-act-destroyed
 end
 
 to-report nest-hamming [item1 item2]
-	report (length remove true (map [?1 = ?2] item1 item2))
+	report (length remove true (map [[bit-a bit-b] -> bit-a = bit-b] item1 item2))
 end
 
 to-report nest-diversity

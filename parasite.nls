@@ -252,7 +252,7 @@ to parasite-egg-mutate
 	;mutate egg type
 	if (rw-parasite-egg-type-switch)
 	[
-		set parasite-egg-type reduce sentence (map [ifelse-value (random-float 1.0 < var-mutation-chance) [1 - ?] [?]] parasite-egg-type)
+		set parasite-egg-type reduce sentence (map [bit -> ifelse-value (random-float 1.0 < var-mutation-chance) [1 - bit] [bit]] parasite-egg-type)
 	]
 	;mutate egg incubation time
 	if (rw-parasite-egg-incubation-time-switch)
@@ -417,7 +417,7 @@ to-report parasite-compare-similar [item1 belief1 tolerance]
 end
 
 to-report parasite-hamming [item1 item2]
-	report (length remove true (map [?1 = ?2] item1 item2))
+	report (length remove true (map [[bit-a bit-b] -> bit-a = bit-b] item1 item2))
 end
 
 to-report parasite-diversity

@@ -298,7 +298,7 @@ to host-egg-mutate
 	;mutate egg type
 	if (rw-host-egg-type-switch)
 	[
-		set host-egg-type reduce sentence (map [ifelse-value (random-float 1.0 < var-mutation-chance) [1 - ?] [?]] host-egg-type)
+		set host-egg-type reduce sentence (map [bit -> ifelse-value (random-float 1.0 < var-mutation-chance) [1 - bit] [bit]] host-egg-type)
 	]
 	;mutate egg incubation time
 	if (rw-host-egg-incubation-time-switch)
@@ -356,7 +356,7 @@ end
 to host-nest-type-belief-mutate
 	if (rw-host-nest-type-belief-switch)
 	[
-		set host-my-nest-type-belief reduce sentence (map [ifelse-value (random-float 1.0 < var-mutation-chance) [1 - ?] [?]] host-my-nest-type-belief)
+		set host-my-nest-type-belief reduce sentence (map [bit -> ifelse-value (random-float 1.0 < var-mutation-chance) [1 - bit] [bit]] host-my-nest-type-belief)
 	]
 end
 
@@ -393,7 +393,7 @@ to-report host-compare-similar [item1 belief1 tolerance]
 end
 
 to-report host-hamming [item1 item2]
-	report (length remove true (map [?1 = ?2] item1 item2))
+	report (length remove true (map [[bit-a bit-b] -> bit-a = bit-b] item1 item2))
 end
 
 to-report host-diversity

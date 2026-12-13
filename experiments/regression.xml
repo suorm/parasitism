@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<experiments>
+  <experiment name="phase-0-smoke" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="145">
+    <setup>setup</setup>
+    <go>go</go>
+    <metrics>
+      <metric>ticks</metric>
+      <metric>count nests</metric>
+      <metric>count eggs</metric>
+      <metric>count parasitic-eggs</metric>
+      <metric>count hosts</metric>
+      <metric>count parasites</metric>
+      <metric>count hosts with [host-state = "learning"]</metric>
+      <metric>count parasites with [parasite-state = "learning"]</metric>
+      <metric>count hosts with [host-state = "maturity"]</metric>
+      <metric>count parasites with [parasite-state = "maturity"]</metric>
+      <metric>count nest-egg-links</metric>
+      <metric>count nest-host-links</metric>
+      <metric>count nest-parasite-links</metric>
+      <metric>count host-egg-links</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="init-var-num-nests">
+        <value value="100"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-parasite-percentage">
+        <value value="10"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="init-var-parasite-vision-radius">
+        <value value="100"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="rw-host-nest-type-belief-switch">
+        <value value="true"/>
+      </enumeratedValueSet>
+    </constants>
+    <subExperiments>
+      <subExperiment>
+        <enumeratedValueSet variable="genesis-mode-switch">
+          <value value="true"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-mutation-chance">
+          <value value="0"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-seed">
+          <value value="0"/>
+          <value value="1"/>
+          <value value="42"/>
+        </enumeratedValueSet>
+      </subExperiment>
+      <subExperiment>
+        <enumeratedValueSet variable="genesis-mode-switch">
+          <value value="false"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-mutation-chance">
+          <value value="0.05"/>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="init-var-seed">
+          <value value="0"/>
+          <value value="1"/>
+          <value value="42"/>
+        </enumeratedValueSet>
+      </subExperiment>
+    </subExperiments>
+  </experiment>
+</experiments>
