@@ -2,10 +2,11 @@
 
 ## Current checkpoint
 
-Phase 1 is on `master` at `scientific-baseline-v1` (`0b1f954`).
-Phase 1.5, the research compendium, is on `refactor/research-compendium`
-for review. The [verification record](../results/README.md) compares its
-relocated model with the tagged baseline.
+Phases 1 and 1.5 are merged into `master`. The corrected scientific baseline
+is `scientific-baseline-v1` (`0b1f954`); the compendium refactor is `01a4f8a`.
+The [verification record](../results/README.md) compares the relocated model
+with the tagged baseline. The next research decision is how to sequence
+the ecological changes and the remaining technical refactors.
 
 ## Previously agreed technical phases
 
