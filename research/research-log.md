@@ -1,0 +1,62 @@
+# Research log
+
+## 2026-12-14 — Repository becomes the research record
+
+Confirmed that this is an independent research project. Moved the working
+hypotheses, design rationale and prior-art findings into versioned records
+that a new session can read without the original conversation. The
+[historical handoff](archive/handoff.md) preserves the earlier project notes.
+
+Phase 1 was merged by fast-forward to the tagged checkpoint. The compendium
+branch moved the model and regression infrastructure and documented the
+implemented rules in [ODD](../model/ODD.md). All ten seed/configuration
+cases matched the tagged version; the targeted checks passed. Exact
+scope and table fingerprints are in the [verification record](../results/README.md).
+
+## 2026-12-14 — Prior art narrows the question
+
+Identified precedents for evolving reproductive allocation, recognition and
+egg appearance within one population (Takasu); developmental learning in
+models of parasitism (Beltman et al.); and evolved perceptual specialization
+(Holmgren et al.). Digital evolution already shows exploitation emerging
+from one ancestor. Hickinbotham et al. found that recurrent independent
+origins can sustain parasitism without durable parasite lineages. This made
+ancestry essential to the proposed test.
+
+The proposed mechanism is the causal alignment of inherited egg appearance
+with learned targeting cues, under a shared behavioral architecture. The
+[review](literature/review.md) records the findings and access limits, and
+the [gap analysis](literature/research-gap.md) defines the claims they
+support. A partly inaccessible chapter remains a limitation of the
+comparison; it does not prevent tests of the mechanism.
+
+## 2026-12-14 — Nest recognition and egg outcomes
+
+Chose recognition of nest structure and environmental conditions over the
+partially functional construction-routine explanation. Agreed on the
+structural gate followed by close inspection, with evolved and fixed attention
+treatments. Discussed how changing patches and reconstructed nest
+conditions could preserve the value of familiarity after construction
+skill is lost. See [decisions 0002 and 0003](decisions/README.md).
+
+Identified a problem with the baseline's egg replacement: by the time an
+adult host rejects a foreign egg, its original egg has already been
+overwritten. The intended ecological change allows ordinary ejection to
+preserve the original egg and allows occasional abandonment with the egg
+still inside. A specific rate, care mechanism, and the fate of an accepted
+clutch remain open. The [literature review](literature/review.md#egg-rejection-abandonment-and-eviction)
+records evidence for ejection followed by desertion.
+
+Agreed to pursue one bird population and labels computed from behavior.
+Whether the agent has an ownership concept remains an experimental design
+question. See [decision 0004](decisions/0004-emergent-roles.md).
+
+## 2026-12-13 — Baseline migration and corrections
+
+Preserved the original model, migrated to 7.0.4 with 66 widgets, and tagged
+the corrected model after Phase 1. Seeded checks, targeted lifecycle and
+measurement tests, a default-population run through tick 150, and a Phase 0
+world import were completed at that checkpoint. The 5.3 runtime was
+unavailable for a numerical cross-version comparison. See
+[decision 0001](decisions/0001-scientific-baseline.md) and
+[CHANGELOG.md](../CHANGELOG.md).

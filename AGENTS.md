@@ -1,0 +1,53 @@
+# Project instructions
+
+The Emergent Adversary is independent research on how exploitation and
+specialization evolve in a shared population of autonomous agents. NetLogo
+7.0.4 is the experimental platform. The research record is in the repository.
+
+## Start here
+
+- Read [the research index](research/README.md) and the latest relevant
+  [research log](research/research-log.md) entry when resuming research.
+- Read [the ODD model description](model/ODD.md) before changing simulation
+  rules, and [the verification guide](tests/README.md) before running tests.
+- Use [the roadmap](research/roadmap.md) for active work and open decisions.
+  Archived documents are historical sources.
+
+## Implementation and verification
+
+- Use local Git. Work on one branch at a time; merge only after the
+  researcher's approval. Preserve `legacy-netlogo-5.3`,
+  `baseline-netlogo-7.0.4` and `scientific-baseline-v1`.
+- Open `model/demo.nlogox` in NetLogo 7.0.4. Keep its `.nls` includes beside
+  it. Preserve the scheduler, random draws, supported inputs and older world
+  behavior during mechanical refactors.
+- From the repository root in PowerShell, run `.\scripts\run-regression.ps1`
+  and the targeted Java check documented in [tests/README.md](tests/README.md).
+  For behavior-preserving work on the scientific baseline, add
+  `-CompareBaseline`. Compare later model variants with their own pre-change
+  reference. For explicit behavior changes, explain expected and observed
+  metric shifts.
+- Keep simulation mechanics and observer measurements separate. Any eventual
+  reproductive-role label is computed from behavior and has no path into an
+  agent's policy, inherited state, or random draws.
+
+## Research records
+
+- Use ordinary Markdown with descriptive headings and relative links. Link to
+  a canonical source rather than copying the same record into several files.
+- Cite primary sources by DOI or stable URL; keep publication metadata in
+  [references.bib](research/literature/references.bib). Record search queries,
+  dates and access level in the [literature record](research/literature/search-log.md).
+  Distinguish published results, project observations and interpretations.
+- Before a hypothesis run, record the hypothesis ID, intervention, control,
+  outcome and criterion that would count against it. Afterward, link the run to
+  its model revision, NetLogo version, parameter grid, seeds, outputs and
+  analysis. Record null results, extinctions and deviations from protocol.
+- Record consequential decisions and their rationale in
+  [research/decisions/README.md](research/decisions/README.md). Mark proposals
+  as proposals. Update the [research log](research/research-log.md) after a
+  substantive milestone so the next session can resume from evidence and open
+  questions.
+- Discuss design choices in terms of competing explanations and observable
+  outcomes. Keep biological inspiration at the level of agents and their
+  environment.

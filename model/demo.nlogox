@@ -228,41 +228,23 @@ reset-ticks</button>
     <switch x="1330" y="1345" height="33" on="false" variable="parasite-diversity-switch" display="parasite-diversity-switch" width="230" sizeVersion="0"></switch>
     <note x="675" y="1010" height="18" backgroundDark="0" fontSize="11" width="150" markdown="false" textColorLight="-16777216" backgroundLight="0">PARASITIC EGGS</note>
   </widgets>
-  <info>## WHAT IS IT?
+  <info># The Emergent Adversary
 
-(a general understanding of what the model is trying to show or explain)
+This is the scientific baseline of a computational study of brood parasitism.
+Setup assigns host and parasite roles. Birds learn their natal nest features;
+hosts build nests and inspect eggs, while parasites search for familiar nests
+and replace viable eggs. See `model/ODD.md` in the repository for the model's
+rules, assumptions and limits.
 
-## HOW IT WORKS
+## How to use it
 
-(what rules the agents use to create the overall behavior of the model)
+For a small run, set `init-var-num-nests` to `100` and
+`init-parasite-percentage` to `10`, then click **setup** and **go**.
+The left **go** button runs continuously; the right advances one tick.
+Set `init-var-seed` before setup to repeat a run with the same settings.
 
-## HOW TO USE IT
-
-(how to use the model, including a description of each of the items in the Interface tab)
-
-## THINGS TO NOTICE
-
-(suggested things for the user to notice while running the model)
-
-## THINGS TO TRY
-
-(suggested things for the user to try to do (move sliders, switches, etc.) with the model)
-
-## EXTENDING THE MODEL
-
-(suggested things to add or change in the Code tab to make the model more complicated, detailed, accurate, etc.)
-
-## NETLOGO FEATURES
-
-(interesting or unusual features of NetLogo that the model uses, particularly in the Code tab; or where workarounds were needed for missing features)
-
-## RELATED MODELS
-
-(models in the NetLogo Models Library and elsewhere which are of related interest)
-
-## CREDITS AND REFERENCES
-
-(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)</info>
+See the repository's `README.md` for the research questions and
+`tests/README.md` for the headless verification procedure.</info>
   <turtleShapes>
     <shape name="default" rotatable="true" editableColorIndex="0">
       <polygon color="-1920102913" filled="true" marked="true">

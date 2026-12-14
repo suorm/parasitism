@@ -1,0 +1,36 @@
+# Changelog
+
+Scientific checkpoints are identified by local Git tags. See the
+[research log](research/research-log.md) for the reasoning and the
+[verification guide](tests/README.md) for how to check the model.
+
+## [Unreleased]
+
+### Added
+
+- Versioned research record: questions, hypotheses, literature and search log,
+  decisions, proposed experiment protocol, and baseline ODD description.
+- Agent instructions, software citation metadata, a Windows regression runner,
+  and the previously temporary targeted verification checks.
+
+### Changed
+
+- Moved the NetLogo model and its includes to `model/`, and the BehaviorSpace
+  regression configuration to `tests/`. Updated the model's Info tab.
+
+## `scientific-baseline-v1` (`0b1f954`)
+
+- Corrected learned nest timing, mutation and trait bounds, orphan handling,
+  and the selection of viable eggs for care and parasitism.
+- Guarded diversity calculations for populations with fewer than two members,
+  validated setup inputs, and aligned plots and terminal measurements with
+  simulation ticks.
+
+## `baseline-netlogo-7.0.4` (`aa4c297`)
+
+- Migrated the model to native NetLogo 7.0.4 format and added a seeded headless
+  smoke test.
+
+## `legacy-netlogo-5.3` (`420920c`)
+
+- Preserved the original NetLogo model and source files.
