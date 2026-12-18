@@ -1,5 +1,43 @@
 # Research log
 
+## 2026-12-18 — Phase 2: preserve and develop the research threads
+
+Joined the local and GitHub histories at `b5f89ca`. The GitHub tip
+`cae83d4` had the same tree as `legacy-netlogo-5.3`; the merge retained
+the verified `6ff7737` tree and the three annotated tags.
+
+The researcher clarified that a lineage returning to independent reproduction
+can count as a success. [Decision 0005](decisions/0005-lineage-survival.md)
+separates that outcome from persistence of exploitation and of architectural
+traditions. The [concept register](concepts/README.md) reconstructs the
+discussion from setup and natural sites through deliberation, competition,
+observation and naming. It distinguishes the researcher's intent from
+suggestions about the model. Raw dialogue is not required for handoff.
+
+[Decision 0006](decisions/0006-research-continuity.md) places observation
+before refactoring or changing egg identity. The [methods review](literature/review.md#environmental-inheritance-and-action)
+and draft comparisons for [reconstruction](../experiments/protocols/environmental-reconstruction.md)
+and [competition](../experiments/protocols/competition.md) extend the design.
+No new rule or hypothesis trial was introduced. In particular, overlap in
+preferred nests is a candidate explanation; no behavior here establishes
+that a bird anticipates a rival.
+
+**Verification:** On NetLogo 7.0.4, the [baseline checks](../tests/README.md)
+again matched `scientific-baseline-v1` in all 876 smoke and 39 edge-case
+rows. The targeted Java checks passed. The model tree is the one at
+`b5f89ca`. These checks verify the reference used to design V001.
+
+**Audit and handoff:** The alternative defaults are pilot suggestions.
+The action repertoire, care requirement and ownership signal remain open.
+The audit recovered three older questions that lacked reopening conditions:
+[prospecting](concepts/C014-prospecting.md), [recombination](concepts/C015-inheritance.md)
+and [signaling](concepts/C016-signaling.md). Like appraisal, temperament
+and interface work, each now has a specific prerequisite in the register.
+The [cold-start test](continuity.md#cold-start-test) needs an independent
+reader. After Phase 2 review, begin [V001](../tests/placement-trace.md)
+on the [Observatory branch](roadmap.md). Verify both placements and the
+identity of the eventual hatchling's parent before estimating frequencies.
+
 ## 2026-12-14 — Repository becomes the research record
 
 Confirmed that this is an independent research project. Moved the working

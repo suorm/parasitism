@@ -4,6 +4,20 @@ Run these checks with **NetLogo 7.0.4**. They verify the model and its
 measurements; scientific interventions are documented in
 [experiments/](../experiments/README.md).
 
+## Research continuity
+
+After staging the intended files, run `python scripts/check-research.py`
+from the repository root (Git and Python 3.9+, no extra packages). It
+checks the **Git index**, including on a clean checkout. Use inline links
+to files and simple unique headings for local anchors. It checks those
+targets, registered concept IDs, origin and follow-up fields, concept and
+hypothesis links back to questions, and protocol IDs and hypotheses. Follow
+the [milestone audit](../research/continuity.md#milestone-audit) to check
+meaning and coverage.
+
+[V001](placement-trace.md) specifies future Observatory verification.
+The runnable NetLogo suites below cover the current baseline.
+
 ## Seeded BehaviorSpace suites
 
 Run from the repository root in Windows PowerShell:

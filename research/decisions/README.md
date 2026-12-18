@@ -11,5 +11,7 @@ changing direction.
 | [0002: Learn nest structure and local conditions](0002-developmental-imprinting.md) | Accepted research direction |
 | [0003: Evolved attention as the primary treatment](0003-evolved-attention.md) | Accepted research direction |
 | [0004: Shared population and observer-only roles](0004-emergent-roles.md) | Accepted research direction |
+| [0005: Follow the lineage through changes of tactic](0005-lineage-survival.md) | Accepted research direction |
+| [0006: Preserve the argument and observe before intervening](0006-research-continuity.md) | Accepted workflow and sequencing |
 
 Pending choices are listed in the [roadmap](../roadmap.md).

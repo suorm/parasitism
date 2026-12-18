@@ -1,7 +1,7 @@
-# Attention and developmental imprinting
+# E001: Attention and developmental imprinting
 
 - **Status:** Proposed. No hypothesis runs have been made.
-- **Questions:** [H001](../../research/hypotheses.md#h001),
+- **Hypotheses:** [H001](../../research/hypotheses.md#h001),
   [H002](../../research/hypotheses.md#h002) and
   [H006](../../research/hypotheses.md#h006).
 
