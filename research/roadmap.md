@@ -2,43 +2,47 @@
 
 ## Current checkpoint
 
-Phases 1 and 1.5 are merged into `master`. The corrected scientific baseline
-is `scientific-baseline-v1` (`0b1f954`); the compendium refactor is `01a4f8a`.
-The [verification record](../results/README.md) compares the relocated model
-with the tagged baseline. The next research decision is how to sequence
-the ecological changes and the remaining technical refactors.
+The [verified](../results/README.md) reference is `scientific-baseline-v1`
+(`0b1f954`). The compendium (`01a4f8a`) and original GitHub history were
+joined at `b5f89ca`. The [executable baseline](../model/ODD.md) assigns
+roles. The [research log](research-log.md) records milestone outcomes.
 
-## Previously agreed technical phases
+**Phase 2, `docs/research-architecture`:** establish the
+[continuity protocol](continuity.md), recover the [concepts](concepts/README.md)
+and connect them to testable questions. Review the record and run a
+[cold-start check](continuity.md#cold-start-test) at the phase boundary.
 
-| Phase | Branch | Goal |
-| --- | --- | --- |
-| 2 | `refactor/extract-utils-and-dry` | Share Hamming distance, similarity checks, movement and bounded mutation where existing semantics agree. Preserve draw order and boundary behavior. |
-| 3 | `refactor/state-machine-dispatch` | Simplify state dispatch and remove redundant state assignments without changing the order of agent actions. |
-| 4 | `refactor/genome-and-inheritance` | Consolidate inheritance into a readable trait representation compatible with existing model states. The older `carefully` fallback for target selection was already removed in Phase 1. |
-| 5 | `perf/diversity-and-memory-leaks` | Measure diversity computation and repeated nest-link work before optimizing them. Preserve the observed scale and compare seeded trajectories after changes. |
-| 6 | Research branches | Test the research hypotheses with documented model variants and preregistered or date-stamped protocols. Learning, recombination and more elaborate defenses are separate interventions. |
+**Next implementation: Phase 3, `feat/behavioral-observatory`.** Begin
+with [V001](../tests/placement-trace.md). Capture both replacements of
+one egg in one tick, distinguish the two layers and verify the outcome,
+with and without recording. This is possible in the current model and
+could disappear when egg handling changes. Then extend event coverage to
+parentage, learning source, feasible opportunities and outcomes. Only
+report care where a model actually implements it.
 
-## Candidate ecological sequence
+## Agreed sequence after the Observatory
 
-The following branches were proposed in discussion. Their ordering relative
-to the technical phases remains open.
+[Decision 0006](decisions/0006-research-continuity.md) explains the revised
+numbering. Work one branch at a time; review before merging. The sequence
+sets priorities. A treatment below still needs a design and verification.
 
-1. `fix/egg-rejection-and-abandonment`: give the two eggs separate identities
-   and distinguish egg ejection, continued care, and abandonment. Test whether
-   ejection lets the host's own offspring survive. Decide whether an accepted
-   foreign egg competes with the host offspring or whether the parasite can
-   subsequently evict it. Treat this as a scientific behavior change.
-2. `feat/behavioral-observatory`: record parentage, care, reproductive
-   opportunities, choices and outcomes before defining role statistics.
-3. `feat/unified-bird-population`: implement the agreed shared population and
-   verify that observer labels have no behavioral effect.
-4. `feat/emergent-specialization`: use the
-   [attention and imprinting protocol](../experiments/protocols/attention-and-imprinting.md)
-   and its controls to test persistent, lineage-specific success.
+| Phase | Work | Evidence to advance |
+|---|---|---|
+| 4. Technical refactors | `refactor/extract-utils-and-dry`, `refactor/state-machine-dispatch`, `refactor/genome-and-inheritance`, then `perf/diversity-and-memory-leaks` | Preserve random draws, scheduling, supported inputs, older worlds and measured scale. Compare seeded trajectories and ordered events. Profile before optimizing. |
+| 5. Research interface | `feat/research-interface`: [preview and inspect](concepts/C012-research-interface.md) only the scenarios and observations available in that model. | Switching views preserves the trajectory. Previews match setup and show why a run stops. |
+| 6. Ecology | Start with `fix/egg-rejection-and-abandonment`. Separate changes to [egg identity and care](concepts/C013-reproduction-and-care.md), opportunities, costs and [natural sites](concepts/C011-initialization.md). | Explain each behavioral change against its own pre-change reference. Demonstrate the fate of both eggs. |
+| 7. Shared population | `feat/unified-bird-population`: shared capabilities, [developmental cues](concepts/C003-environmental-imprinting.md), choice and feedback. | No assigned adversarial identity. Observer labels cannot affect policy or inheritance. Compare with assigned-role controls. |
+| 8. Computational ethology | `feat/behavioral-discovery`: [discover and name patterns](concepts/C010-emergent-ethogram.md) across runs. | Recover supporting traces and counterexamples. Test frozen detectors on independent seeds against opportunity-matched alternatives. |
+| 9. Experiments and publication | Use `feat/emergent-specialization` and separate interventions for [hypothesis tests](../experiments/README.md). | Trace claims to protocols, revisions, seed grids, runs and analyses. Include null results and failures. |
 
 The learning mechanism can first be calibrated in an assigned-role ecology.
 That would test recognition and targeting before changing how roles arise.
-It would not test within-population emergence.
+It would not test within-population emergence. Defer
+[appraisal](concepts/C007-affective-deliberation.md) and
+[temperament](concepts/C008-evolution-of-temperament.md) until their simpler
+controls are available. [Prospecting](concepts/C014-prospecting.md),
+[recombination](concepts/C015-inheritance.md) and
+[signaling](concepts/C016-signaling.md) have separate prerequisites.
 
 ## Decisions that affect the next scientific branch
 

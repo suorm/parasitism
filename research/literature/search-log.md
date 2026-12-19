@@ -62,6 +62,33 @@ principles from [PRISMA-S](https://doi.org/10.1186/s13643-020-01542-z).
 A systematic review would require a fixed search design and documented
 screening and counts.
 
+## 2026-12-18 — Environmental inheritance, competition and observation
+
+**Purpose:** Find precedents and counterexamples for the new concept notes,
+not establish priority. The agent used targeted web searches, publisher
+extracts and public abstracts. These are the queries and the parts used for
+the [methods extension](review.md#environmental-inheritance-and-action).
+
+| Web query | Source and access used |
+|---|---|
+| `niche construction ecological inheritance prior generations environmental modification model Laland Odling Smee Feldman 1999 PNAS PubMed` | [Laland et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC17873/): abstract and indexed primary text on inheritance and model assumptions. |
+| `Svanback Bolnick intraspecific competition drives resource use diversity sticklebacks experiment PubMed competition` | [Svanbäck and Bolnick](https://pubmed.ncbi.nlm.nih.gov/17251094/): abstract and indexed results excerpts. |
+| `computational ethology unsupervised discovering stereotyped behaviours Keypoint MoSeq 2024 PubMed behaviour identification limitations` | [Weinreb et al.](https://pubmed.ncbi.nlm.nih.gov/38997595/): abstract and indexed excerpts on false transitions. |
+| `Marsella Gratch EMA a process model of appraisal dynamics computational model abstract DOI coping 2009` | [Marsella and Gratch](https://doi.org/10.1016/j.cogsys.2008.03.005): publisher abstract and indexed [author-copy excerpts](https://stacymarsella.org/publications/pdf/EMA_Dynamics.pdf). |
+| `Niklas Luhmann Communicating with slip boxes 1981 original text numbering cross references open access translation site:luhmann.surge.sh OR site:niklas-luhmann-archiv.de OR site:luhmann.ir` | [Luhmann's essay](https://luhmann.surge.sh/communicating-with-slip-boxes): open English translation, section II on stable numbering, links and the register. Checked the [translation record](https://niklas-luhmann-archiv.de/bestand/bibliographie/item/luhmann_2015_T-AW01) via the indexed archive entry. |
+
+Direct lookups from the naming discussion: [Paranjape et al.](https://arxiv.org/abs/1612.09259)
+(abstract and proceedings metadata) and [SKOS](https://www.w3.org/TR/2009/REC-skos-reference-20090818/)
+(public recommendation, synopsis and concept and label definitions).
+Crossref returned metadata for three article DOIs and rate-limited the
+other two lookups. Used OpenAlex for the conference and Keypoint-MoSeq
+records and Europe PMC for PMID `38997595`. Checked the abstracts and
+open-copy identifiers in Europe PMC by DOI for Laland et al., Svanbäck
+and Bolnick, and Weinreb et al. The Luhmann archive's interactive
+[catalog](https://niklas-luhmann-archiv.de/bestand/zettelkasten) required
+JavaScript. The essay informs the [notebook design](../continuity.md);
+the audit procedure is our own.
+
 ## Unresolved checks
 
 - Look for an openly available author copy of Takasu's chapter. Verify its
@@ -69,7 +96,9 @@ screening and counts.
   scheduling before attempting a closer implementation comparison.
 - Check original sources for historical attribution to Gurney and Punnett
   if that priority matters. The attribution here is via Dillenseger.
-- Extend the search for models combining durable artifacts with developmental
-  learning and within-population specialization, including related work on
-  niche construction and social foraging.
+- Extend the niche-construction search to models combining durable artifacts
+  with developmental learning and within-population specialization. The
+  resource model above does not resolve that intersection.
+- Review the full temporal motif methods before choosing a detector, and
+  investigate inheritance of response dynamics if C008 is reopened.
 - Recheck negative findings and access status before writing a priority claim.

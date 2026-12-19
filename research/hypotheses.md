@@ -1,9 +1,18 @@
 # Hypotheses
 
-All six hypotheses are proposed and currently untested in this project. The
+These hypotheses are proposed and currently untested in this project. The
 [prior-art review](literature/review.md) describes the related evidence.
 Numeric thresholds, replicate counts and stopping rules belong in the
 specific experimental protocol before a confirmatory run.
+
+| Question | Predictions | Current comparison |
+|---|---|---|
+| [RQ002](questions.md#rq002) | [H001](#h001), [H002](#h002) | [E001](../experiments/protocols/attention-and-imprinting.md) |
+| [RQ003](questions.md#rq003) | [H003](#h003), [H004](#h004) | [Care decisions still open](roadmap.md#decisions-that-affect-the-next-scientific-branch) |
+| [RQ005](questions.md#rq005) | [H005](#h005) | [Skill assay to design](concepts/C004-environmental-reconstruction.md) |
+| [RQ004](questions.md#rq004) | [H006](#h006) | [E001](../experiments/protocols/attention-and-imprinting.md) |
+| [RQ005](questions.md#rq005) | [H007](#h007) | [E002](../experiments/protocols/environmental-reconstruction.md) |
+| [RQ006](questions.md#rq006) | [H008](#h008) | [E003](../experiments/protocols/competition.md) |
 
 ## H001
 
@@ -62,3 +71,23 @@ compatible natal templates while preserving their marginal distributions.
 If the advantage persists after shuffling or disappears when general host
 permissiveness and exposure are controlled, the proposed alignment is
 insufficient as an explanation.
+
+## H007
+
+**Feedback can preserve an imprinted environment across changes of site.**
+When different sites require different repairs, agents using local feedback
+will restore natal conditions more closely than agents copying natal
+structure with the same building budget. Compare on unfamiliar patches and
+exchange the remembered targets. No improvement over copying, or repairs
+that ignore the target swap, would weaken this explanation. Lower mismatch
+need not improve recruitment.
+
+## H008
+
+**Crowding of preferred sites can favor a rare preference even with
+permissive recipients.** At matched access and equal site quality, a
+preference that is rare among competitors should suffer fewer displacements
+and yield more recruits per opportunity than when common. Reverse which
+preference is rare and remove displacement in a control. An advantage tied
+to one site type regardless of frequency, or one that persists without
+interference, would weaken the proposed mechanism.

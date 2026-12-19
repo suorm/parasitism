@@ -1,7 +1,8 @@
 # Prior art: the evolution of brood-parasitic specialization
 
-**Scope:** Exploratory review recorded on 2026-12-14. See the [search log](search-log.md)
-and [BibTeX bibliography](references.bib).
+**Scope:** Exploratory review recorded on 2026-12-14, with a methods
+extension on 2026-12-18. See the [search log](search-log.md) and
+[BibTeX bibliography](references.bib).
 
 **Finding:** Single-population brood-parasitism models, learned host choice,
 evolving recognition and spontaneous digital parasitism all have strong
@@ -154,3 +155,53 @@ on responses to nest loss, [Davies, Kilner and Noble (1998)](https://doi.org/10.
 on begging signals, and [Cliff and Miller (2006)](https://doi.org/10.1162/artl.2006.12.2.199)
 and [Gaba and Ebert (2009)](https://doi.org/10.1016/j.tree.2008.11.005)
 on evaluating historical opponents.
+
+## Environmental inheritance and action
+
+[Laland, Odling-Smee and Feldman (1999)](https://doi.org/10.1073/pnas.96.18.10242)
+modeled how resource modification and independent renewal or depletion
+can change selection. Their account of ecological inheritance motivates
+tracking the effect of an earlier builder on later conditions. It does
+not establish transmission of a learned design. In [E002](../../experiments/protocols/environmental-reconstruction.md)
+we would distinguish copying, restoring a target through different actions
+and simply moving to another site. Only the first two modify the site.
+
+## Competition and appraisal
+
+[Svanbäck and Bolnick (2007)](https://doi.org/10.1098/rspb.2006.0198)
+manipulated stickleback density in enclosures and observed increased
+among-individual diet variation at higher competition. Behavioral plasticity
+can suffice. This motivates tracking ancestry before inferring evolutionary
+divergence from variation in site use. [E003](../../experiments/protocols/competition.md)
+instead proposes changing the frequency of a preference at fixed density.
+
+[Marsella and Gratch (2009)](https://doi.org/10.1016/j.cogsys.2008.03.005)
+describe a computational account of human appraisal in which changes in
+interpretation can produce different response times. This offers an
+alternative to assigning several emotional states by name. It does not show
+that our simulated birds require any such mechanism. First compare a
+[memoryless response to local cues](../concepts/C007-affective-deliberation.md)
+with one that depends on previous events.
+
+## Detecting and naming episodes
+
+[Paranjape, Benson and Leskovec (2017)](https://doi.org/10.1145/3018661.3018731)
+define temporal network motifs using ordered interactions. Their counting
+problem suggests a way to compare repeated sequences after substituting
+participant variables for IDs. A motif count cannot tell us whether actors
+recognized one another. The [first proposed fixture](../../tests/placement-trace.md)
+also needs placement identity because one turtle can represent several
+successive reproductive attempts.
+
+[Weinreb et al. (2024)](https://doi.org/10.1038/s41592-024-02318-2)
+separate pose dynamics from tracking noise to recover behavioral units
+from video keypoints. Our transitions are discrete; a corresponding risk
+here is missing a within-tick event or mistaking scheduler order for a
+tactic. Their work is a contrast in measurement, not a validation of our
+proposed detectors.
+
+For the [ethogram](../concepts/C010-emergent-ethogram.md), the
+[W3C SKOS Recommendation](https://www.w3.org/TR/2009/REC-skos-reference-20090818/)
+separates concepts, notations, preferred and alternate labels, scope notes
+and semantic relations. We can borrow that distinction in Markdown. The
+episode rule, examples and empirical checks are additional project records.

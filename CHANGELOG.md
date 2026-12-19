@@ -1,6 +1,6 @@
 # Changelog
 
-Scientific checkpoints are identified by local Git tags. See the
+Scientific checkpoints are identified by annotated Git tags. See the
 [research log](research/research-log.md) for the reasoning and the
 [verification guide](tests/README.md) for how to check the model.
 
@@ -12,11 +12,16 @@ Scientific checkpoints are identified by local Git tags. See the
   decisions, proposed experiment protocol, and baseline ODD description.
 - Agent instructions, software citation metadata, a Windows regression runner,
   and the previously temporary targeted verification checks.
+- [Linked research notebook](research/concepts/README.md), continuity audit
+  and handoff procedure. Added draft comparisons for reconstruction and
+  competition and a verification design for the Behavioral Observatory.
 
 ### Changed
 
 - Moved the NetLogo model and its includes to `model/`, and the BehaviorSpace
   regression configuration to `tests/`. Updated the model's Info tab.
+- Put the Behavioral Observatory ahead of refactoring and ecological changes
+  in the [research roadmap](research/roadmap.md).
 
 ## `scientific-baseline-v1` (`0b1f954`)
 

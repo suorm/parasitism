@@ -10,13 +10,26 @@ specialization evolve in a shared population of autonomous agents. NetLogo
   [research log](research/research-log.md) entry when resuming research.
 - Read [the ODD model description](model/ODD.md) before changing simulation
   rules, and [the verification guide](tests/README.md) before running tests.
-- Use [the roadmap](research/roadmap.md) for active work and open decisions.
-  Archived documents are historical sources.
+- Check the current branch and edits. Use [the roadmap](research/roadmap.md)
+  and [concept register](research/concepts/README.md) for active work and
+  open decisions. Archived documents are historical sources.
+
+## Research continuity
+
+- Follow the [session protocol](research/continuity.md). Before a topic
+  change, capture significant new ideas, attribution, alternatives and open
+  questions. Separate the researcher's intent from agent suggestions.
+- At handoff reconcile the discussion with the register. Give each open
+  concept a next step or a trigger for revisiting it. Flag pending captures
+  explicitly if unable to write. Keep raw conversation exports private.
+- After staging research changes, run `python scripts/check-research.py`.
+  At milestones perform the [audit](research/continuity.md#milestone-audit)
+  and arrange a cold-start check at phase boundaries.
 
 ## Implementation and verification
 
-- Use local Git. Work on one branch at a time; merge only after the
-  researcher's approval. Preserve `legacy-netlogo-5.3`,
+- Work on one Git branch at a time. Use GitHub for tracking and review;
+  merge only after the researcher's approval. Preserve `legacy-netlogo-5.3`,
   `baseline-netlogo-7.0.4` and `scientific-baseline-v1`.
 - Open `model/demo.nlogox` in NetLogo 7.0.4. Keep its `.nls` includes beside
   it. Preserve the scheduler, random draws, supported inputs and older world
