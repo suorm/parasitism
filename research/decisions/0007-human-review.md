@@ -27,7 +27,7 @@ Only the researcher merges the pull request or closes it without merging.
 
 The researcher described the moment of handoff:
 
-> So that moment, you are the generator and I am the discriminator.
+> So at that moment, you are the generator and I am the discriminator.
 
 These roles describe a moment in review. The researcher can also originate
 an idea or edit a draft. When the agent proposes review criteria for its
