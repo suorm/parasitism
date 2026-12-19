@@ -1,5 +1,26 @@
 # Research log
 
+## 2026-12-19 — Phase 2 merge and editorial handoff
+
+The researcher merged [PR #4](https://github.com/suorm/parasitism/pull/4)
+at `91796c1`, preserving the notebook and its independent review as two
+commits. [Decision 0007](decisions/0007-human-review.md) records who opens
+the next pull request and who judges it. The [contributor guide](../CONTRIBUTING.md)
+and [review template](../.github/pull_request_template.md) are the first
+application of that agreement, tracked in [issue #5](https://github.com/suorm/parasitism/issues/5).
+
+The agent asked how proposing review criteria might influence the selection
+of its own future work. Revisit this question after using the template:
+which criteria did the researcher add, change or reject, and why?
+The literature search on this analogy still needs a source and access record.
+
+**Pending work.** The researcher asked about agency and *gentes* in the
+context of [transgenerational survival](concepts/C001-transgenerational-survival.md).
+Capture the original reasoning separately from proposed mechanisms.
+For the requested repository-wide word index, agree on what counts as a
+meaningful word before generating entries. The next model task remains
+[V001](../tests/placement-trace.md).
+
 ## 2026-12-19 — Phase 2 cold-start review
 
 **Pass (5/5).** A fresh GPT-6.3 Astra session read a clean checkout of
