@@ -35,5 +35,5 @@ can explain their relationship without deciding [what persists](../concepts/C018
 As with [naming a behavior](../concepts/C010-emergent-ethogram.md), a
 name or its frequency supplies no evidence for a mechanism.
 
-The agent's proposed counting and navigation rules are subject to review
-in [issue #9](https://github.com/suorm/parasitism/issues/9).
+The [word index](../index.md#counting-rules) describes the agent's counting
+and navigation proposal for [issue #9](https://github.com/suorm/parasitism/issues/9).

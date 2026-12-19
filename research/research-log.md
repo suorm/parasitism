@@ -1,5 +1,34 @@
 # Research log
 
+## 2026-12-19 — Find a word and recover its meaning
+
+The researcher merged [PR #8](https://github.com/suorm/parasitism/pull/8)
+at `0ca2dd3`. The notes on [agency](concepts/C017-agency.md) and
+[*gentes*](concepts/C018-gentes.md) entered the record as open questions.
+The researcher then chose [repository-wide vocabulary](decisions/0008-repository-vocabulary.md)
+for [issue #9](https://github.com/suorm/parasitism/issues/9).
+
+**Retrieval check.** A reader starting with *gentes* can find the plural
+in the title and the researcher's answer in C018, and twice in the
+historical handoff. The [word index](index.md) counts the singular
+separately. The [glossary](glossary.md#gens-and-gentes) connects the two
+forms and points back to the question of continuity. Neither count
+settles whether a capacity to specialize can persist unexpressed.
+
+The agent found that a first match can point to a passing mention in
+the glossary or to a procedure call. The tables therefore prefer a
+matching glossary heading or NetLogo definition. Searching for
+`parasite-lay-egg` still recovers the call and the definition. The
+[index checks](../tests/README.md#word-index) include the case where
+local edits differ from what a reviewer will receive.
+
+**Handoff.** The next model task is [V001](../tests/placement-trace.md)
+in [issue #2](https://github.com/suorm/parasitism/issues/2). The question
+about [agent-written review criteria](#2026-12-19--agency-and-the-persistence-of-gentes)
+still needs its own literature record. The glossary supplies no new
+behavioral observations that would justify naming a discovered
+[episode](concepts/C010-emergent-ethogram.md).
+
 ## 2026-12-19 — Agency and the persistence of gentes
 
 The researcher connected the original adversarial relationship to

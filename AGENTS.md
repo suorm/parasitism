@@ -33,7 +33,8 @@ specialization evolve in a shared population of autonomous agents. NetLogo
 - At handoff reconcile the discussion with the register. Give each open
   concept a next step or a trigger for revisiting it. Flag pending captures
   explicitly if unable to write. Keep raw conversation exports private.
-- After staging research changes, run `python scripts/check-research.py`.
+- After staging source changes, [rebuild and stage the word index](CONTRIBUTING.md#make-each-commit-reviewable)
+  and run `python scripts/check-research.py`.
   At milestones perform the [audit](research/continuity.md#milestone-audit)
   and arrange a cold-start check at phase boundaries.
 

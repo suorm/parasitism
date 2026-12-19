@@ -124,8 +124,9 @@ and identify scientific checkpoints with annotated Git tags.
 
 ## Milestone audit
 
-Run `python scripts/check-research.py` from the root after staging the
-records. Resolve structural failures, then review what automation cannot:
+Run `python scripts/check-research.py` from the root after
+[staging the records and word index](../CONTRIBUTING.md#make-each-commit-reviewable).
+Resolve structural failures, then review what automation cannot:
 
 - Which open thread has gone untouched, or has met its revisit condition?
   Develop, explicitly defer or close it with a reason.
