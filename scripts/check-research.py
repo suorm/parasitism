@@ -3,6 +3,7 @@
 import posixpath
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -123,14 +124,19 @@ def check_records(docs):
 
 
 def main():
+    index = subprocess.run([sys.executable, "scripts/build-index.py", "--check"], cwd=ROOT)
     paths = set(git("ls-files", "-z").strip("\0").split("\0"))
     docs = {
         p: re.sub(r"^```.*?^```[ \t]*$", "", git("show", ":" + p), flags=re.M | re.S)
         for p in sorted(paths) if p.endswith(".md")
+        # Avoid hundreds of obsolete links obscuring the original error.
+        if index.returncode == 0 or not p.startswith("research/words/")
     }
     errors = [*check_links(docs, paths), *check_records(docs)]
     if errors:
         raise SystemExit("\n".join(errors))
+    if index.returncode:
+        raise SystemExit(index.returncode)
     print(f"Research continuity checks passed for {len(docs)} staged Markdown files.")
 
 

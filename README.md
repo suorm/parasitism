@@ -36,6 +36,7 @@ tagged baseline and for the targeted lifecycle and plot checks.
 | --- | --- |
 | [Contributing](CONTRIBUTING.md) | How to edit the research record and review a proposed change |
 | [Research index](research/README.md) | The Nest Hypothesis, current questions, decisions and project history |
+| [Word index](research/index.md) and [glossary](research/glossary.md) | Find a word across the repository or trace a project term to its meaning and source |
 | [Research continuity](research/continuity.md) | How to record an idea, trace its evidence and resume work in a new session |
 | [Prior art](research/literature/review.md) | A source-checked review, with the [open research gap](research/literature/research-gap.md) and [search record](research/literature/search-log.md) |
 | [Model](model/README.md) | The runnable baseline and its [ODD description](model/ODD.md) |

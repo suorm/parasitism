@@ -71,16 +71,25 @@ Likewise, pair a model change with the checks that demonstrate its effect.
 Separate mechanical refactoring from changes to behavior.
 
 Stage the relevant hunks with `git add -p` and add new files by name.
-Inspect the proposed commit, then check the staged research record:
+Rebuild the word index from those staged sources and include the resulting
+pages in the same commit. Inspect the authored changes and the size of the
+generated diff separately:
 
 ```powershell
-git diff --cached
+python scripts/build-index.py
+git add -- research/words/
+git diff --cached -- . ':(exclude)research/words/**'
+git diff --cached --stat -- research/words/
 git diff --cached --check
 python scripts/check-research.py
 ```
 
-The checker reads the Git index. A link to a file that exists only in
-your working tree will fail. Fix the source, stage it and check again.
+The builder reads the Git index. Edits made after `git add` will not
+appear in the pages. If the checker reports a stale index or a broken
+link, fix and stage the source before repeating the sequence. Review a
+changed term in the rendered table and compare its occurrences with
+`python scripts/build-index.py --find "term"`. GitHub marks the generated
+pages so a reviewer can focus on the source changes first.
 
 Run `git commit`. Write a short imperative subject and choose a prefix
 that tells the reviewer what to look for.

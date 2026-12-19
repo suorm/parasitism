@@ -18,6 +18,21 @@ meaning and coverage.
 [V001](placement-trace.md) specifies future Observatory verification.
 The runnable NetLogo suites below cover the current baseline.
 
+### Word index
+
+`python scripts/check-research.py` includes `python scripts/build-index.py --check`.
+The latter compares a fresh calculation against the staged Markdown tables.
+It fails on missing, extra or outdated pages. Follow the
+[staging instructions](../CONTRIBUTING.md#make-each-commit-reviewable)
+to rebuild them. The checker also validates local paths and Markdown
+headings. For a line link into code, compare the target with the matching
+source in `python scripts/build-index.py --find parasite-lay-egg`.
+
+When changing the builder, run `python tests/test-word-index.py -v`.
+It creates temporary Git repositories to check counts across source types,
+Unicode forms, definitions and wrapped phrases. One case changes a staged
+source and verifies that rebuilding without staging the pages still fails.
+
 ## Seeded BehaviorSpace suites
 
 Run from the repository root in Windows PowerShell:

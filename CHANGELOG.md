@@ -19,6 +19,8 @@ Scientific checkpoints are identified by annotated Git tags. See the
   for human review of research and software changes.
 - Research notes on [agency](research/concepts/C017-agency.md) and
   [what persists across generations of specialists](research/concepts/C018-gentes.md).
+- [Word index](research/index.md) with source counts and passage lookup,
+  and a [glossary](research/glossary.md) of project terms.
 
 ### Changed
 
