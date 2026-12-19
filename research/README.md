@@ -39,6 +39,7 @@ to record changes of direction and check a handoff.
 | Record | Purpose |
 | --- | --- |
 | [Concepts](concepts/README.md) | Attributed ideas, alternatives, unresolved mechanisms and next investigations |
+| [Glossary](glossary.md) | Project meanings, proposed names and the records that define them |
 | [Questions](questions.md) | The Nest Hypothesis, research scope and what counts as an adversarial specialization |
 | [Hypotheses](hypotheses.md) | Testable predictions, controls and evidence that would count against each hypothesis |
 | [Literature review](literature/review.md) | What has been modeled or measured before |
