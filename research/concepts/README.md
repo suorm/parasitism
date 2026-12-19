@@ -31,6 +31,7 @@ See [status definitions and audit](../continuity.md#status-and-evidence).
 | [C015 Inheritance and recombination](C015-inheritance.md) | Deferred | [RQ004](../questions.md#rq004) | [C001](C001-transgenerational-survival.md) |
 | [C016 Signals and allocation of care](C016-signaling.md) | Deferred | [RQ003](../questions.md#rq003) | [C013](C013-reproduction-and-care.md) |
 | [C017 Where does agency reside?](C017-agency.md) | Exploring | [RQ010](../questions.md#rq010) | [C005](C005-preference-representation.md) |
+| [C018 Gentes and the class–instance analogy](C018-gentes.md) | Exploring | [RQ001](../questions.md#rq001) | [H006](../hypotheses.md#h006) |
 
 Use the [note outline](../continuity.md#adding-a-concept) for additions.
 Follow questions to [hypotheses](../hypotheses.md) and

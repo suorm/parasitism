@@ -19,7 +19,8 @@ draw a [tree of descent](C001-transgenerational-survival.md) after the fact.
 Rejection could favor an inherited egg appearance over generations without
 any bird anticipating rejection. The researcher's tree of possible actions
 would have to influence a choice **before** its consequences were known.
-It could include branches the bird never takes.
+It could include branches the bird never takes. The [class–instance analogy](C018-gentes.md)
+asks what can persist when that particular decision maker is gone.
 
 The egg remark records the motivation. In the [baseline](../../model/ODD.md#7-submodels),
 the layer supplies the egg traits, the rearing site supplies a learned

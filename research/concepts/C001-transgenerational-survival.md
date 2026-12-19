@@ -13,6 +13,8 @@ not the original objective.
 The researcher's shorthand, “biomass re-organizing,” raises a further
 question: which patterns survive the replacement of their carriers? The
 model tracks agents and traits; it has no mass balance.
+The researcher returned to this question through the analogy of a
+[class and its instances](C018-gentes.md).
 
 ## Mechanism
 
