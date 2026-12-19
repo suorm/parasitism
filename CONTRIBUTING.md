@@ -101,3 +101,66 @@ difference and trace the affected protocol.
 
 Refs: #5, H008, E003
 ```
+
+## Verify and open the pull request
+
+Read `git log --reverse --oneline master..HEAD` as the proposed review
+order. Inspect `git diff master...HEAD` for unrelated edits and run
+`git diff --check master...HEAD`. Follow the [verification guide](tests/README.md)
+for the NetLogo 7.0.4 regression and targeted Java checks.
+Compare behavior-preserving baseline work with `-CompareBaseline` and
+later variants with their own pre-change revision. For intentional changes,
+explain the predicted and observed metric shifts.
+
+On the topic branch, run `git push -u origin HEAD`.
+Open a pull request against `master`, link the issue and assign its milestone.
+Use a closing reference such as `Closes #5` only when merging would
+complete the issue.
+Identify any agent assistance and tell the reviewer which decision to
+make, which commits to read first and how to reproduce the checks.
+Report failures and checks you could not run alongside the results.
+
+## Review and revise
+
+The open pull request is the handoff. The researcher can review it on
+GitHub without running the contributor's tools:
+
+1. Start with the issue. What observation would show the change falls
+   short? For a proposed review rule, try it on a past contribution.
+   Could the 40-file commit in [PR #4](https://github.com/suorm/parasitism/pull/4)
+   satisfy the rule and still leave the scientific decisions hard to find?
+2. In **Commits**, read each rationale and its diff. Check quotations,
+   alternatives and claims against their sources. Follow one claim back
+   to its last actual evidence.
+3. In **Files changed**, review the combined effect and use **Viewed**
+   to track progress. Check that the final comparison answers the issue
+   and that conclusions stay within the evidence.
+
+The researcher can leave line comments, suggest wording or edit the
+branch directly. If the agent opened the PR through the researcher's
+account, GitHub treats the researcher as the author. Use comments to
+record the review; GitHub does not allow formal self-approval.
+
+Before revising, fetch the branch and incorporate any edits by the
+researcher. Rerun affected checks and push follow-up commits to the
+same branch. Preserve published commits so comments keep their context.
+Reply with the revision and evidence, update the PR and return it for review.
+
+## Merge or close
+
+Only the researcher takes the final action on GitHub:
+
+- **Accept.** First preserve consequential reasoning from review in the
+  [research record](research/README.md). Use **Create a merge commit** by
+  default to keep the reviewed commits and the point of acceptance.
+  Reserve annotated tags for [scientific checkpoints](research/decisions/0001-scientific-baseline.md).
+  Pin each run to the exact revision used.
+- **Decline.** Close the PR with a reason. Keep unfinished work on the
+  issue with its next step or reopening condition. If the decision matters
+  scientifically, carry the rationale into a separate reviewed note so it
+  survives outside the closed branch.
+
+After a merge, update `master` as above and confirm the branch appears
+in `git branch --merged master`. The researcher can then delete the merged
+branch on GitHub and locally, for example with `git branch -d docs/clarify-recruitment`.
+Keep unmerged work until the researcher decides what to do with it.
