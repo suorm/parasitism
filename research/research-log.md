@@ -1,5 +1,39 @@
 # Research log
 
+## 2026-12-19 — Agency and the persistence of gentes
+
+The researcher connected the original adversarial relationship to
+[agency](concepts/C017-agency.md) and described [the *gentes*](concepts/C018-gentes.md)
+through the analogy of a class and its instances. The notes for
+[issue #7](https://github.com/suorm/parasitism/issues/7) preserve the
+researcher's words alongside the agent's proposed comparisons.
+
+**What the examples show.** In the [two-site choice](concepts/C017-agency.md#how-to-tell),
+both matching and planning pick A with one material and B with the other.
+With the material fixed, reversing the forecast would switch the planner's
+choice alone. This works out [C005](concepts/C005-preference-representation.md)
+on paper. [Prospecting](concepts/C014-prospecting.md) still needs traces
+that distinguish observations from remote checks.
+The [published comparisons](literature/review.md#agency-planning-and-evolution)
+help distinguish the value of a capacity from its evolution. Whether
+planning is necessary for the researcher's account of agency remains open.
+
+In the [three histories](concepts/C018-gentes.md#how-to-tell), ancestry
+and specialization can continue separately. [Work on cuckoo host races](literature/review.md#gentes-and-descent)
+gives a reason to measure both. Does a capacity to specialize again count
+as continuity? [H006](hypotheses.md#h006) concerns expressed specialization
+and remains untested.
+
+**Handoff.** The researcher merged [PR #6](https://github.com/suorm/parasitism/pull/6)
+at `5e7c3b0` after correcting a quotation in [decision 0007](decisions/0007-human-review.md).
+The review recorded no change to the proposed criteria. The separate
+question of how agent-written criteria affect later reviews still needs
+a literature record before drawing conclusions.
+
+Next, design the requested word index. Try *gens* and *gentes*: can a
+reader find both forms in context and distinguish the [historical use](archive/handoff.md)
+from the open question? The first model task is still [V001](../tests/placement-trace.md).
+
 ## 2026-12-19 — Phase 2 merge and editorial handoff
 
 The researcher merged [PR #4](https://github.com/suorm/parasitism/pull/4)

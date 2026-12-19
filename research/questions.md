@@ -9,6 +9,11 @@ and [C002](concepts/C002-architectural-ancestry.md) separately, including
 the case where nest and egg traits diverge at different rates. See
 [decision 0005](decisions/0005-lineage-survival.md).
 
+The researcher named [the *gentes*](concepts/C018-gentes.md). If a line
+stops specializing but retains the capacity to produce new specialists,
+which part of the pattern has survived? Could another line recreate it
+through the same rearing environment?
+
 ## The Nest Hypothesis
 
 > It has to look familiar first, then it has to feel as it should.
@@ -58,9 +63,10 @@ When caregivers must choose between offspring, do
 encounters, accounting for accessibility, timing, overall permissiveness
 and [competition](concepts/C006-preference-induced-scarcity.md). Track
 [descent](concepts/C001-transgenerational-survival.md) to distinguish durable
-lineages from independent origins and repeated switching. Test reciprocal
-adaptation using frozen counterparts and historical pairings. Changes in
-abundance alone cannot establish coevolutionary feedback.
+lineages from [independent origins](concepts/C018-gentes.md#how-to-tell)
+and repeated switching. Test reciprocal adaptation using frozen
+counterparts and historical pairings. Changes in abundance alone cannot
+establish coevolutionary feedback.
 Would [recombination](concepts/C015-inheritance.md) accelerate defense or
 disrupt the alignment of inherited and learned traits?
 
@@ -122,3 +128,14 @@ it?** Cross initial egg and site diversity while controlling exposure.
 Distinguish a density change from a smaller demonstration, and a
 different display from an intervention. See [C011](concepts/C011-initialization.md)
 and [C012](concepts/C012-research-interface.md).
+
+## RQ010
+
+**Where does agency reside, and how could it evolve?** When would a
+bird's next move depend on evaluating alternative futures? Could the same
+choice follow from its current condition and a remembered cue? Compare
+the [two-site example](concepts/C017-agency.md) with the
+[baseline's remote checks](concepts/C014-prospecting.md). What evidence
+would distinguish a capacity changing across generations from experience
+gained during one life? A persistent [lineage](#rq001) alone cannot tell us
+how any individual decided.

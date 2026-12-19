@@ -1,7 +1,7 @@
 # Prior art: the evolution of brood-parasitic specialization
 
-**Scope:** Exploratory review recorded on 2026-12-14, with a methods
-extension on 2026-12-18. See the [search log](search-log.md) and
+**Scope:** Exploratory review begun on 2026-12-14 and extended on
+2026-12-18 and 2026-12-19. See the [search log](search-log.md) and
 [BibTeX bibliography](references.bib).
 
 **Finding:** Single-population brood-parasitism models, learned host choice,
@@ -36,6 +36,24 @@ the early precedent; it does not supply the later chapter's full selection
 and scheduling rules. [Jaatinen, Lehtonen and Kokko (2011)](https://doi.org/10.1093/beheco/arq162)
 are a related starting point for the dependence of tactic choice on
 individual state.
+
+## Gentes and descent
+
+In common cuckoos a *gens* (plural *gentes*) is a host-specific race.
+[Gibbs et al. (2000)](https://doi.org/10.1038/35025058) found an association
+between maternal ancestry and host use. They also inferred past host
+switches and suggested that a given British gens could have arisen more
+than once. In the British sample they knew which host raised each chick,
+but did not know the appearance of the egg it came from
+([author copy](https://u.osu.edu/gibbslab/files/2015/09/35025058-14uu57d.pdf), pp. 183–185).
+
+[Fossøy et al. (2016)](https://doi.org/10.1038/ncomms10272) examined
+eggs directly. In their sample, cuckoos laying unmarked blue eggs shared
+an ancient maternal lineage despite using several host species. Grouping
+birds by host, egg appearance or ancestry can give different answers.
+For [RQ004](../questions.md#rq004) this matters even in a simulation:
+defining a lineage by the recipient it uses would hide switches and
+make specialization partly true by definition.
 
 ## Learned targeting and inherited appearance
 
@@ -119,6 +137,38 @@ these summaries rely on the abstracts or indexed extracts.
   modeled evolution and learning jointly in simple neural controllers
   under environmental variation. These are useful computation-level
   comparisons for evolved perceptual attention and learning.
+
+## Agency, planning and evolution
+
+**What counts as an agent?** [Barandiaran, Di Paolo and Rohde (2009)](https://doi.org/10.1177/1059712309343819)
+propose that an agent defines its own individuality and actively regulates
+its interaction with the environment according to what it needs to survive.
+[Hamon et al. (2025)](https://doi.org/10.1126/sciadv.adp0834)
+searched for rules in a cellular automaton under which moving patterns
+formed and maintained their integrity despite obstacles. Their test of
+sensorimotor agency requires no explicit deliberation. Both our
+[baseline](../../model/ODD.md#2-entities-state-variables-and-scales) and
+the proposed [shared population](../decisions/0004-emergent-roles.md)
+start with distinct individuals. Only the latter asks how roles emerge.
+
+**What counts as planning?** In a two-step task,
+[Akam, Costa and Dayan (2015)](https://doi.org/10.1371/journal.pcbi.1004648)
+simulated a learner that used the previous reward and its location as
+cues for the next choice. It reproduced a pattern commonly attributed to
+planning without evaluating future actions. A similar ambiguity arises
+when a bird returns to a [remembered site](../concepts/C014-prospecting.md).
+
+**What evolved?** [Mugan and MacIver (2020)](https://doi.org/10.1038/s41467-020-16102-1)
+found that the survival benefit of planning for simulated prey depended
+on visual range and the arrangement of obstacles. They gave the prey a
+choice algorithm and set its search budget. That comparison measures when
+planning pays. [Marstaller, Hintze and Adami (2013)](https://doi.org/10.1162/neco_a_00475)
+instead evolved controllers for a categorization task. They tracked how
+much information internal states carried about the environment beyond
+current sensory inputs. The capacity increased over generations; the
+representations formed during individual lifetimes. This gives us a way
+to distinguish the two timescales. Remembering an unseen feature still
+leaves open whether the agent considers alternative futures.
 
 ## Egg rejection, abandonment and eviction
 

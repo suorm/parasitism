@@ -22,6 +22,8 @@ Under Hamming distance, `0111` and `1110` are equally far from `1111` but
 need different repairs. The residual identifies the deficit. A proposed cycle is to sense,
 compare, choose a feasible action, act and sense again. The change in
 distance is feedback; patch drift could also have caused it.
+[C017](C017-agency.md) asks whether a bird must consider the repair
+before it decides which site to visit.
 
 ## How to tell
 
@@ -34,6 +36,8 @@ benchmark and a last-actor control before inferring collective choice.
 No voting rule is assumed. The [attention treatment](../decisions/0003-evolved-attention.md)
 precedes experiments on the importance weights.
 
-**Next:** Specify which actions are available at each recognition stage
-and test the equal-distance example on paper. Keep fitness and familiarity
-as separate outcomes in [reconstruction](C004-environmental-reconstruction.md).
+**Next:** Specify which actions are available before and after inspection.
+In the [two-site example](C017-agency.md#how-to-tell), what can the bird
+still do if the remembered deficit has changed by the time it arrives?
+Keep fitness and familiarity as separate outcomes in
+[reconstruction](C004-environmental-reconstruction.md).
