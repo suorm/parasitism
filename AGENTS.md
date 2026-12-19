@@ -14,6 +14,17 @@ specialization evolve in a shared population of autonomous agents. NetLogo
   and [concept register](research/concepts/README.md) for active work and
   open decisions. Archived documents are historical sources.
 
+## Contributing
+
+- Follow [the contributor guide](CONTRIBUTING.md). Work on one topic branch
+  at a time from current `master`, linked to a GitHub issue and milestone.
+  Separate editorial fixes from changes to scientific meaning.
+- Prepare reviewable commits, verify them, push the branch and open the
+  pull request using [the template](.github/pull_request_template.md).
+  Identify agent assistance and give the researcher the PR link.
+- Address feedback in additional commits, preserving the researcher's edits.
+  Only the researcher may merge or close the PR. Leave auto-merge off.
+
 ## Research continuity
 
 - Follow the [session protocol](research/continuity.md). Before a topic
@@ -28,8 +39,7 @@ specialization evolve in a shared population of autonomous agents. NetLogo
 
 ## Implementation and verification
 
-- Work on one Git branch at a time. Use GitHub for tracking and review;
-  merge only after the researcher's approval. Preserve `legacy-netlogo-5.3`,
+- Preserve the annotated tags `legacy-netlogo-5.3`,
   `baseline-netlogo-7.0.4` and `scientific-baseline-v1`.
 - Open `model/demo.nlogox` in NetLogo 7.0.4. Keep its `.nls` includes beside
   it. Preserve the scheduler, random draws, supported inputs and older world
