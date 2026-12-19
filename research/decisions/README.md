@@ -13,5 +13,6 @@ changing direction.
 | [0004: Shared population and observer-only roles](0004-emergent-roles.md) | Accepted research direction |
 | [0005: Follow the lineage through changes of tactic](0005-lineage-survival.md) | Accepted research direction |
 | [0006: Preserve the argument and observe before intervening](0006-research-continuity.md) | Accepted workflow and sequencing |
+| [0007: The contributor opens the pull request; the researcher decides](0007-human-review.md) | Agreed division of responsibilities |
 
 Pending choices are listed in the [roadmap](../roadmap.md).

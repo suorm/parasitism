@@ -7,12 +7,13 @@ The [verified](../results/README.md) reference is `scientific-baseline-v1`
 joined at `b5f89ca`. The [executable baseline](../model/ODD.md) assigns
 roles. The [research log](research-log.md) records milestone outcomes.
 
-**Phase 2, `docs/research-architecture`:** establish the
-[continuity protocol](continuity.md), recover the [concepts](concepts/README.md)
-and connect them to testable questions. Review the record and run a
-[cold-start check](continuity.md#cold-start-test) at the phase boundary.
+**Phase 2, research architecture.** The researcher merged
+[PR #4](https://github.com/suorm/parasitism/pull/4) at `91796c1` after the
+[cold-start check](continuity.md#cold-start-test) passed.
+Use the [contributor guide](../CONTRIBUTING.md) for subsequent changes
+to the notebook and model.
 
-**Next implementation: Phase 3, `feat/behavioral-observatory`.** Begin
+**Next model implementation: Phase 3, `feat/behavioral-observatory`.** Begin
 with [V001](../tests/placement-trace.md). Capture both replacements of
 one egg in one tick, distinguish the two layers and verify the outcome,
 with and without recording. This is possible in the current model and

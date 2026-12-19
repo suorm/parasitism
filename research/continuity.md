@@ -109,17 +109,18 @@ Passing V001 could not establish H008.
 
 ## From an idea to a reviewed change
 
-1. When a next step is actionable, open a [GitHub issue](https://github.com/suorm/parasitism/issues)
-   with the relevant IDs, prerequisite, task and observable completion
-   criterion. Assign it to the [milestone](https://github.com/suorm/parasitism/milestones)
-   for its [roadmap phase](roadmap.md). Speculative ideas can stay in the
-   register until their prerequisites hold.
-2. Work on one branch at a time. Link the issue from the pull request and
-   report the checks, observed changes and open decisions. Copy consequential
-   reasoning from review into the relevant record before closing the issue.
-3. Merge only with the researcher's approval. Identify reproducible model
-   checkpoints by annotated Git tags and pin runs to exact revisions.
-   Record the handoff in Git so a clone suffices even without the tracker.
+When a next step in the register becomes actionable, follow the
+[contributor guide](../CONTRIBUTING.md#start-with-one-decision) from issue
+to review. Under [decision 0007](decisions/0007-human-review.md) the
+contributor opens the pull request and the researcher decides its outcome.
+
+Before closing an issue, ask what a reader of a fresh clone would miss.
+Move consequential reasoning from review into [the appropriate record](#trace-a-claim-in-both-directions).
+Link a changed decision to its predecessor and give deferred work a
+reopening condition. If the branch is declined, preserve any scientific
+lesson through a [separate reviewed change](../CONTRIBUTING.md#merge-or-close).
+Pin [runs](../experiments/README.md#record-a-run) to exact model revisions
+and identify scientific checkpoints with annotated Git tags.
 
 ## Milestone audit
 

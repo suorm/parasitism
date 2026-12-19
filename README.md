@@ -34,6 +34,7 @@ tagged baseline and for the targeted lifecycle and plot checks.
 
 | Start here | What you'll find |
 | --- | --- |
+| [Contributing](CONTRIBUTING.md) | How to edit the research record and review a proposed change |
 | [Research index](research/README.md) | The Nest Hypothesis, current questions, decisions and project history |
 | [Research continuity](research/continuity.md) | How to record an idea, trace its evidence and resume work in a new session |
 | [Prior art](research/literature/review.md) | A source-checked review, with the [open research gap](research/literature/research-gap.md) and [search record](research/literature/search-log.md) |
@@ -44,4 +45,4 @@ tagged baseline and for the targeted lifecycle and plot checks.
 Use the tag `scientific-baseline-v1` (`0b1f954`) as the corrected
 experimental reference. [CHANGELOG.md](CHANGELOG.md) identifies earlier
 checkpoints. See [CITATION.cff](CITATION.cff) for software attribution and
-[AGENTS.md](AGENTS.md) for project working conventions.
+[AGENTS.md](AGENTS.md) for instructions to agents.
