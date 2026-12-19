@@ -37,6 +37,24 @@ and scheduling rules. [Jaatinen, Lehtonen and Kokko (2011)](https://doi.org/10.1
 are a related starting point for the dependence of tactic choice on
 individual state.
 
+## Gentes and descent
+
+In common cuckoos a *gens* (plural *gentes*) is a host-specific race.
+[Gibbs et al. (2000)](https://doi.org/10.1038/35025058) found an association
+between maternal ancestry and host use. They also inferred past host
+switches and suggested that a given British gens could have arisen more
+than once. In the British sample they knew which host raised each chick,
+but did not know the appearance of the egg it came from
+([author copy](https://u.osu.edu/gibbslab/files/2015/09/35025058-14uu57d.pdf), pp. 183–185).
+
+[Fossøy et al. (2016)](https://doi.org/10.1038/ncomms10272) examined
+eggs directly. In their sample, cuckoos laying unmarked blue eggs shared
+an ancient maternal lineage despite using several host species. Grouping
+birds by host, egg appearance or ancestry can give different answers.
+For [RQ004](../questions.md#rq004) this matters even in a simulation:
+defining a lineage by the recipient it uses would hide switches and
+make specialization partly true by definition.
+
 ## Learned targeting and inherited appearance
 
 The coupling of inherited egg phenotype with foster experience is older

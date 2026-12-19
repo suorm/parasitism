@@ -110,6 +110,20 @@ of Marstaller et al., especially the line of descent and Figs. 6 and 10
 in the preprint. Checked publication metadata against Crossref, Europe PMC
 and, for the rate-limited Barandiaran et al. lookup, OpenAlex.
 
+## 2026-12-19 — Gentes and descent
+
+The agent checked [what a host association can establish](review.md#gentes-and-descent)
+and looked for a public copy of the paywalled article.
+
+| Web query | Source and access used |
+|---|---|
+| `common cuckoo "gentes" same host independent origins Gibbs host switch host races common cuckoo full text gentes genetic evidence` | [Gibbs et al.](https://www.nature.com/articles/35025058): publisher abstract. [Fossøy et al.](https://www.nature.com/articles/ncomms10272): open text, “Analyses of museum eggs” and Discussion. |
+| `"Genetic evidence for female host-specific races of the common cuckoo" Gibbs Sorenson pdf filetype:pdf site:bu.edu OR site:osu.edu OR site:cam.ac.uk` | The [Gibbs lab bibliography](https://u.osu.edu/gibbslab/papers/) links the [full article](https://u.osu.edu/gibbslab/files/2015/09/35025058-14uu57d.pdf). Checked the British sampling constraint, Fig. 1 and the discussion of possible multiple origins. |
+
+Checked Gibbs et al. in Crossref and Fossøy et al. in Europe PMC.
+Rechecked the [Merondun et al. abstract](https://pubmed.ncbi.nlm.nih.gov/41166466/)
+by DOI in Europe PMC for the distinction between background color and markings.
+
 ## Unresolved checks
 
 - Look for an openly available author copy of Takasu's chapter. Verify its
