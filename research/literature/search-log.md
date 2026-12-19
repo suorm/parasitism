@@ -89,6 +89,27 @@ and Bolnick, and Weinreb et al. The Luhmann archive's interactive
 JavaScript. The essay informs the [notebook design](../continuity.md);
 the audit procedure is our own.
 
+## 2026-12-19 — Agency, planning and evolution
+
+The agent looked for [contrasting tests of agency](review.md#agency-planning-and-evolution),
+including ways to reproduce an apparent planning effect without planning.
+The searches were exploratory. The papers address different tasks;
+none tests the proposed birds.
+
+| Web query | Source and access used |
+|---|---|
+| `defining agency individuality normativity asymmetry interaction Barandiaran Di Paolo Rohde agency conditions original article open pdf` | [Barandiaran et al.](https://ezequieldipaolo.net/wp-content/uploads/2011/10/defining-agency.pdf): publisher abstract and public author copy, conditions for agency and their relation to viability. |
+| `computational methods measuring the evolution of agency artificial life simulated agents goal directedness natural selection evolution of agency model agency framework` | [Hamon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12577699/): open text, criteria in Fig. 1 and obstacle tests in Results. |
+| `Akam Costa Dayan Simple Plans or Sophisticated Habits two step task model-free planning simulations alternative strategy open access` | [Akam et al.](https://doi.org/10.1371/journal.pcbi.1004648): open text, “Extended state representations” and Fig. 3. |
+| `evolution of planning simulated agents evolution of lookahead planning selection fitness computational model evolution cognition planning simple heuristics` | Broad search also returned work on optimizing existing planners. Narrowed to comparisons in simulated ecologies below. |
+| `"evolution of planning" "agents" spatial planning evolution computational evolution look-ahead heritable planning foraging simulated planning animal evolution PNAS MacIver` | [Mugan and MacIver](https://www.nature.com/articles/s41467-020-16102-1): open, corrected article, action selection and Fig. 3. The publisher correction concerns a reference. |
+
+Europe PMC query `TITLE:"The Evolution of Representation in Simple Cognitive Networks"`:
+used the published abstract and [open preprint](https://arxiv.org/abs/1206.5771)
+of Marstaller et al., especially the line of descent and Figs. 6 and 10
+in the preprint. Checked publication metadata against Crossref, Europe PMC
+and, for the rate-limited Barandiaran et al. lookup, OpenAlex.
+
 ## Unresolved checks
 
 - Look for an openly available author copy of Takasu's chapter. Verify its
