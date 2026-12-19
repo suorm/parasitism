@@ -17,6 +17,8 @@ Scientific checkpoints are identified by annotated Git tags. See the
   competition and a verification design for the Behavioral Observatory.
 - [Contributor guide](CONTRIBUTING.md) and [pull request template](.github/pull_request_template.md)
   for human review of research and software changes.
+- Research notes on [agency](research/concepts/C017-agency.md) and
+  [what persists across generations of specialists](research/concepts/C018-gentes.md).
 
 ### Changed
 

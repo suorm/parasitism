@@ -36,6 +36,8 @@ benchmark and a last-actor control before inferring collective choice.
 No voting rule is assumed. The [attention treatment](../decisions/0003-evolved-attention.md)
 precedes experiments on the importance weights.
 
-**Next:** Specify which actions are available at each recognition stage
-and test the equal-distance example on paper. Keep fitness and familiarity
-as separate outcomes in [reconstruction](C004-environmental-reconstruction.md).
+**Next:** Specify which actions are available before and after inspection.
+In the [two-site example](C017-agency.md#how-to-tell), what can the bird
+still do if the remembered deficit has changed by the time it arrives?
+Keep fitness and familiarity as separate outcomes in
+[reconstruction](C004-environmental-reconstruction.md).

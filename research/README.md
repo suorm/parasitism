@@ -6,7 +6,15 @@ and return to building their own nests. The Emergent Adversary asks a narrower
 question: when does specialized exploitation itself persist among agents
 that share the same behavioral architecture?
 
-The [Nest Hypothesis](questions.md#the-nest-hypothesis) proposes one mechanism:
+The researcher's [class–instance analogy](concepts/C018-gentes.md)
+asks how the *gentes* could outlast individual birds. The
+[question of agency](questions.md#rq010) also arises within a single life.
+When a bird chooses a site now, does it consider what it could do there next?
+The [two-site example](concepts/C017-agency.md#how-to-tell)
+shows why even a well-chosen site can leave that question open.
+
+The [Nest Hypothesis](questions.md#the-nest-hypothesis) proposes one way
+specialization could persist:
 birds inherit egg appearance and learn where to lay from the site that
 raised them. These two processes could keep compatible targeting and egg
 traits aligned across generations.
