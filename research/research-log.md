@@ -1,5 +1,33 @@
 # Research log
 
+## 2026-12-19 — Phase 2 cold-start review
+
+**Pass (5/5).** A fresh GPT-6.3 Astra session read a clean checkout of
+[`c0e171b`](https://github.com/suorm/parasitism/commit/c0e171b5e714a88c2ddd2c5d812057ee6ed4b8c1)
+with no prior conversation. The only addition to the [cold-start prompt](continuity.md#cold-start-test)
+asked the reader to omit extra context. All 19 citations resolved.
+The researcher confirmed that the answers reflected the original intent.
+No answer required correction or claimed an unobserved result.
+
+1. **Objective.** The reader distinguished [lineage survival](decisions/0005-lineage-survival.md)
+   from persistence of exploitation and transmission of nesting traditions.
+2. **Model limits.** The [baseline](../model/ODD.md) assigns reproductive
+   roles, so its verified trajectories cannot demonstrate their emergence.
+3. **Next task.** The reader explained why [V001](../tests/placement-trace.md)
+   must recover both same-tick replacements before egg handling changes,
+   and how to check parentage, simulation history and the next random draw.
+4. **Evidence.** The trace from [C006](concepts/C006-preference-induced-scarcity.md)
+   through [RQ006](questions.md#rq006) and [H008](hypotheses.md#h008) ended
+   at the unrun [E003](../experiments/protocols/competition.md). Its hand
+   calculations do not establish a recruitment advantage.
+5. **Deferred work.** Reopen [prospecting](concepts/C014-prospecting.md)
+   when the Observatory can distinguish sightings, remembered sites,
+   remote checks and placements.
+
+This completes the [handoff check](https://github.com/suorm/parasitism/issues/1)
+for [PR #4](https://github.com/suorm/parasitism/pull/4). Later discussions of
+agency, *gentes* and human review remain to be recorded.
+
 ## 2026-12-18 — Phase 2: preserve and develop the research threads
 
 Joined the local and GitHub histories at `b5f89ca`. The GitHub tip
