@@ -116,9 +116,9 @@ On the topic branch, run `git push -u origin HEAD`.
 Open a pull request against `master`, link the issue and assign its milestone.
 Use a closing reference such as `Closes #5` only when merging would
 complete the issue.
-Identify any agent assistance and tell the reviewer which decision to
-make, which commits to read first and how to reproduce the checks.
-Report failures and checks you could not run alongside the results.
+Replace the [template prompts](.github/pull_request_template.md) with
+your answers. Prefer links to specific revisions so the reviewer can
+revisit the evidence after further edits.
 
 ## Review and revise
 
