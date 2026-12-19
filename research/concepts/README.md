@@ -5,7 +5,7 @@ For the next implementation, read [C009](C009-behavioral-observatory.md)
 and [V001](../../tests/placement-trace.md). The [roadmap](../roadmap.md)
 sets the order of work.
 
-These notes reconstruct the design discussion recorded on 2026-12-18
+These notes follow the design discussions from 2026-12-18 onward
 and recover earlier proposals from the compendium.
 Origin lines distinguish the researcher's ideas from the agent's extensions.
 Examples are hypothetical unless linked to a run. In particular, a
@@ -30,6 +30,7 @@ See [status definitions and audit](../continuity.md#status-and-evidence).
 | [C014 Prospecting and prediction](C014-prospecting.md) | Deferred | [RQ002](../questions.md#rq002) | [C009](C009-behavioral-observatory.md) |
 | [C015 Inheritance and recombination](C015-inheritance.md) | Deferred | [RQ004](../questions.md#rq004) | [C001](C001-transgenerational-survival.md) |
 | [C016 Signals and allocation of care](C016-signaling.md) | Deferred | [RQ003](../questions.md#rq003) | [C013](C013-reproduction-and-care.md) |
+| [C017 Where does agency reside?](C017-agency.md) | Exploring | [RQ010](../questions.md#rq010) | [C005](C005-preference-representation.md) |
 
 Use the [note outline](../continuity.md#adding-a-concept) for additions.
 Follow questions to [hypotheses](../hypotheses.md) and

@@ -122,3 +122,14 @@ it?** Cross initial egg and site diversity while controlling exposure.
 Distinguish a density change from a smaller demonstration, and a
 different display from an intervention. See [C011](concepts/C011-initialization.md)
 and [C012](concepts/C012-research-interface.md).
+
+## RQ010
+
+**Where does agency reside, and how could it evolve?** When would a
+bird's next move depend on evaluating alternative futures? Could the same
+choice follow from its current condition and a remembered cue? Compare
+the [two-site example](concepts/C017-agency.md) with the
+[baseline's remote checks](concepts/C014-prospecting.md). What evidence
+would distinguish a capacity changing across generations from experience
+gained during one life? A persistent [lineage](#rq001) alone cannot tell us
+how any individual decided.

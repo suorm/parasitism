@@ -22,6 +22,8 @@ Under Hamming distance, `0111` and `1110` are equally far from `1111` but
 need different repairs. The residual identifies the deficit. A proposed cycle is to sense,
 compare, choose a feasible action, act and sense again. The change in
 distance is feedback; patch drift could also have caused it.
+[C017](C017-agency.md) asks whether a bird must consider the repair
+before it decides which site to visit.
 
 ## How to tell
 
